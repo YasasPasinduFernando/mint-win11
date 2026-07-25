@@ -1,0 +1,258 @@
+/* mint-win11 appmenu overrides -- BEGIN */
+/*
+ * Linux Mint's menu applet uses its own "appmenu-*" style classes, which the
+ * upstream Fluent Cinnamon theme does not cover; unstyled boxes fall back to
+ * Cinnamon's built-in dark defaults and the menu renders as a patchwork.
+ * This block styles every appmenu class with the Fluent light palette and
+ * Windows 11 metrics, then applies the same Fluent metrics to the taskbar,
+ * context menus and tooltips. It is appended to the built theme by the
+ * installer and removed together with the theme on uninstall.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Menu surface: 8px corners, mica-like near-opaque surface, hairline  */
+/* border and a soft fluent shadow, exactly like the Win11 start menu. */
+/* ------------------------------------------------------------------ */
+
+.menu .popup-menu-content,
+.popup-menu .popup-menu-content {
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #f9f9f9;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+.appmenu-background .popup-menu-content {
+  padding: 0;
+}
+
+.appmenu-main-box {
+  spacing: 10px;
+}
+
+.appmenu-right-box {
+  spacing: 5px;
+  padding: 12px 14px;
+}
+
+.appmenu-categories-applications-box {
+  spacing: 14px;
+}
+
+.appmenu-applications-box {
+  padding-right: 4px;
+}
+
+.appmenu-search-box {
+  spacing: 10px;
+}
+
+.appmenu-category-button,
+.appmenu-category-button-selected,
+.appmenu-category-button-greyed,
+.appmenu-application-button,
+.appmenu-application-button-selected,
+.appmenu-sidebar-button {
+  padding: 7px 10px;
+  spacing: 6px;
+  border-radius: 6px;
+  transition-duration: 150ms;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.appmenu-category-button:hover,
+.appmenu-application-button:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.appmenu-category-button-selected,
+.appmenu-application-button-selected {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+.appmenu-category-button-greyed {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.appmenu-category-button-label,
+.appmenu-application-button-label {
+  padding: 0;
+}
+
+.appmenu-application-button-description {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.appmenu-application-button:highlighted,
+.appmenu-application-button-selected:highlighted {
+  font-weight: bold;
+}
+
+.appmenu-sidebar {
+  padding: 14px 0;
+  spacing: 4px;
+  background-color: #f4f4f4;
+  border-right-width: 1px;
+  border-color: rgba(0, 0, 0, 0.08);
+  border-radius: 8px 0 0 8px;
+}
+
+.appmenu-sidebar-scrollbox,
+.appmenu-sidebar-scrollview {
+  background: none;
+}
+
+.appmenu-sidebar-user-box {
+  padding: 4px 10px;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+/* The username under the avatar comes from UserWidget, which the base theme
+   paints white for its dark overview; on the light sidebar it disappears. */
+.appmenu-sidebar .user-widget-label {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.appmenu-sidebar-button {
+  padding: 5px 8px;
+  margin: 0 10px;
+}
+
+.appmenu-sidebar-button:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.appmenu-system-box {
+  spacing: 10px;
+}
+
+.appmenu-system-button {
+  padding: 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: rgba(0, 0, 0, 0.05);
+  transition-duration: 150ms;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.appmenu-system-button-lock:hover,
+.appmenu-system-button-logout:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.appmenu-system-button-shutdown {
+  color: white;
+  background-color: #C42B1C;
+}
+
+.appmenu-system-button-shutdown:hover {
+  color: white;
+  background-color: #D13438;
+}
+
+/* Win11 start search: rounded pill with a hairline border. A constant 1px
+   border keeps the entry from jumping a pixel when it gains focus. */
+#appmenu-search-entry {
+  padding: 6px 14px;
+  min-height: 24px;
+  caret-size: 1px;
+  caret-color: rgba(0, 0, 0, 0.87);
+  selection-background-color: #1A73E8;
+  selected-color: white;
+  border-radius: 9999px;
+  color: rgba(0, 0, 0, 0.87);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background-color: #ffffff;
+  transition-duration: 150ms;
+  font-weight: normal;
+}
+
+#appmenu-search-entry:focus,
+#appmenu-search-entry:hover {
+  color: rgba(0, 0, 0, 0.87);
+  background-color: #ffffff;
+  border: 1px solid #1A73E8;
+}
+
+#appmenu-search-entry .appmenu-search-entry-icon {
+  icon-size: 1em;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* ------------------------------------------------------------------ */
+/* Context menus: Win11 metrics -- 4px row radius, comfortable padding */
+/* and a soft hover instead of the theme's heavy 12% grey.             */
+/* ------------------------------------------------------------------ */
+
+.menu .popup-menu-item,
+.popup-menu .popup-menu-item,
+.popup-combo-menu .popup-menu-item {
+  padding: 7px 12px;
+  border-radius: 4px;
+  margin: 0 5px;
+  transition-duration: 150ms;
+}
+
+.menu .popup-menu-item:hover,
+.popup-menu .popup-menu-item:hover,
+.popup-combo-menu .popup-menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* ------------------------------------------------------------------ */
+/* Taskbar: flat Win11 surface with a hairline top edge instead of a   */
+/* heavy shadow, and rounded hover pills on every button.              */
+/* ------------------------------------------------------------------ */
+
+.panel-bottom {
+  box-shadow: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  background-color: rgba(243, 243, 243, 0.92);
+}
+
+.grouped-window-list-item-box {
+  border-radius: 4px;
+  margin: 3px 2px;
+  transition-duration: 150ms;
+}
+
+.grouped-window-list-item-box:hover {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.grouped-window-list-item-box:active:hover,
+.grouped-window-list-item-box:focus {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.panel-launcher {
+  border-radius: 4px;
+  margin: 3px 1px;
+  transition-duration: 150ms;
+}
+
+.panel-launcher:hover {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.applet-box {
+  border-radius: 4px;
+  margin: 3px 1px;
+  transition-duration: 150ms;
+}
+
+.applet-box:hover {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.applet-box:checked,
+.applet-box:checked:hover {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Win11 tooltips: small rounded card */
+#Tooltip {
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+/* mint-win11 appmenu overrides -- END */

@@ -147,9 +147,11 @@ theme_install() {
 # Mint's menu applet uses its own "appmenu-*" classes that upstream Fluent does
 # not style, so the menu renders with Cinnamon's built-in dark defaults mixed
 # into a light theme. A palette-matched block is appended to the cinnamon.css
-# that this installer built. Sentinel comments make the append idempotent, and
-# the file lives inside the theme directory we own, so uninstall removes it
-# with the theme and an upstream rebuild simply gets the block re-appended.
+# that this installer built. Sentinel comments delimit the block: any previous
+# version is stripped before the current one is appended, so re-runs stay
+# idempotent and upgrades refresh the styles. The file lives inside the theme
+# directory we own, so uninstall removes it with the theme and an upstream
+# rebuild simply gets the block re-appended.
 # Arguments: $1 theme name
 # -----------------------------------------------------------------------------
 theme_style_mint_menu() {
@@ -170,8 +172,13 @@ theme_style_mint_menu() {
     css="${dir}/cinnamon/cinnamon.css"
     [[ -f "${css}" ]] || continue
     if grep -q 'mint-win11 appmenu overrides' "${css}"; then
-      log_debug "menu styles already present in ${name}"
-      continue
+      if cmp -s <(sed -n '/mint-win11 appmenu overrides -- BEGIN/,/mint-win11 appmenu overrides -- END/p' "${css}") "${override}"; then
+        log_debug "menu styles already current in ${name}"
+        continue
+      fi
+      # An older block is present: strip it so the refreshed one lands clean.
+      sed -i '/mint-win11 appmenu overrides -- BEGIN/,/mint-win11 appmenu overrides -- END/d' "${css}"
+      log_debug "removed outdated menu styles from ${css}"
     fi
     printf '\n' >>"${css}"
     cat "${override}" >>"${css}"

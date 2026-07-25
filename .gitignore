@@ -10,6 +10,7 @@ config/user.conf
 # Downloaded and generated assets
 assets/themes/*
 !assets/themes/README.md
+!assets/themes/*.css
 assets/icons/*
 !assets/icons/README.md
 !assets/icons/*.svg

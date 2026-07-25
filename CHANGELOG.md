@@ -5,6 +5,36 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] — 2026-07-26
+
+A Fluent UI polish pass driven by target mockups: every shell surface now
+follows one set of Windows 11 metrics. No installer, backup, rollback or test
+logic changed; the delta is the override stylesheets plus a refresh-aware
+injector.
+
+### Changed
+
+- **Start menu surface.** 8px corners, an opaque mica-style surface
+  (`#f9f9f9` light / `#202020` dark) with a hairline border and a soft fluent
+  shadow. The previous 3% translucency read as ghosting because Cinnamon
+  cannot blur behind popups without the sassc-built theme, so text from
+  windows underneath bled through.
+- **Start menu search.** The entry is now a Windows 11 pill: fully rounded,
+  white with a hairline border, and a constant 1px border so it no longer
+  shifts by a pixel when it gains focus.
+- **Context menus and applet popups.** Rows use Win11 metrics — 4px radius,
+  7px vertical padding, a soft 6% hover instead of the theme's heavy 12%
+  grey, and 150ms hover transitions.
+- **Taskbar.** The heavy drop shadow above the panel is gone, replaced by the
+  hairline top edge Windows 11 uses; the surface is now `#F3F3F3`/`#202020`
+  at 92% opacity. Taskbar buttons, launchers and tray applets highlight as
+  rounded 4px pills with 3px margins and 150ms transitions, matching the
+  Win11 hover pill.
+- **Menu style injector refreshes.** `theme_style_mint_menu` now compares the
+  injected block against the shipped stylesheet and replaces an outdated
+  block instead of skipping, so upgrades reach already-installed themes.
+  Sentinel comments still make the operation idempotent.
+
 ## [2.1.0] — 2026-07-26
 
 A visual polish pass: the goal is a desktop that is hard to tell apart from
@@ -156,6 +186,7 @@ A full rewrite around a component-based backup engine and a transactional instal
 Initial release: Fluent theme, icons and cursors, wallpapers, Cinnamon and Nemo tweaks, a
 timestamped backup, logging and an uninstaller.
 
+[2.2.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.2.0
 [2.1.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.1.0
 [2.0.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.0.0
 [1.0.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v1.0.0
