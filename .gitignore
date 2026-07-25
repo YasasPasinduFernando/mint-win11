@@ -1,0 +1,35 @@
+# Runtime data — never committed
+logs/*
+!logs/README.md
+backup/*
+!backup/README.md
+
+# User configuration overrides
+config/user.conf
+
+# Downloaded and generated assets
+assets/themes/*
+!assets/themes/README.md
+assets/icons/*
+!assets/icons/README.md
+!assets/icons/*.svg
+assets/wallpapers/*
+!assets/wallpapers/README.md
+assets/fonts/*
+!assets/fonts/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and OS noise
+*.swp
+*~
+.idea/
+.vscode/
+.DS_Store
+
+# Temporary artefacts
+*.part
+*.tmp
+*.log

@@ -1,0 +1,13 @@
+# shellcheck configuration for mint-win11
+#
+# The project is a set of Bash modules sourced by install.sh / uninstall.sh.
+# Point shellcheck at lib/ so it can follow every `source` statement.
+
+source-path=SCRIPTDIR
+source-path=SCRIPTDIR/lib
+source-path=SCRIPTDIR/..
+external-sources=true
+
+# SC2034: configuration keys are assigned in one module and consumed in another,
+#         which shellcheck cannot see across `source` boundaries.
+disable=SC2034

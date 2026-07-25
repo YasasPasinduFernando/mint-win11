@@ -1,0 +1,161 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.1.0] — 2026-07-26
+
+A visual polish pass: the goal is a desktop that is hard to tell apart from
+Windows 11 at a glance, without giving up any stability or reversibility.
+
+### Added
+
+- **Complete Mint menu styling.** Linux Mint's menu applet uses its own
+  `appmenu-*` style classes that the upstream Fluent Cinnamon theme does not
+  cover, so the menu rendered as a patchwork of light theme and Cinnamon's
+  built-in dark defaults: dark sidebar on a light menu, an invisible username,
+  translucent regions showing the window behind. Palette-matched override
+  stylesheets (`assets/themes/appmenu-*.css`) are appended to the theme this
+  installer builds, between sentinel comments so re-runs are idempotent. They
+  are removed with the theme on uninstall.
+- **Stacked taskbar clock.** Time above a short locale date, exactly like the
+  Windows 11 tray clock (`CLOCK_STACKED=true`, uses the calendar applet's own
+  custom-format setting).
+- **Explorer-style Nemo chrome.** The File/Edit menubar is hidden like Windows
+  11 Explorer — Alt brings it back (`NEMO_HIDE_MENUBAR=true`). A slow second
+  click renames, and dates use the locale short format like Explorer's date
+  column.
+
+### Changed
+
+- **Pixel-perfect start logo.** The start button is now the flat four-square
+  Windows 11 mark instead of rounded gradient panes: sharp corners, a 2/17 gap
+  ratio matching the original glyph, deep azure `#0078D4` on light panels and
+  luminous `#4CC2FF` on dark ones. Geometry is chosen so the gap rasterises as
+  a clean 1px line at the applet's 24px and every edge lands on an integer
+  pixel at 48px, keeping HiDPI rendering crisp.
+- **Windows 11 taskbar icon sizing.** Launcher icons are pinned at half the
+  panel height capped at 24px (Windows' own ratio) instead of growing with the
+  panel, and tray icons stay at 16px. The taskbar no longer looks crowded at
+  48px.
+- Fluent icons were re-evaluated against alternatives (`Win11-icon-theme`,
+  `We10X`); Fluent remains the choice: it is the same design language as
+  Windows 11, more actively maintained, complete with symbolic variants, and
+  avoids mixing icon styles.
+
+## [2.0.0] — 2026-07-25
+
+A full rewrite around a component-based backup engine and a transactional installer.
+
+### Added
+
+- **Centered taskbar.** The window list is moved into the panel's centre zone, giving the
+  signature Windows 11 layout while the start button stays left and the tray stays right. Applets
+  on other panels and monitors are preserved untouched.
+- **Live applet configuration.** Menu icon, menu label, icon-only window buttons and pinned apps
+  are written to `~/.config/cinnamon/spices/` and reloaded through Cinnamon's official
+  `updateSetting` DBus method — the same path the settings UI uses.
+- **Pinned pre-installation snapshot.** The first snapshot taken is pinned, exempt from pruning and
+  never overwritten by later runs, so uninstalling always restores the desktop you actually started
+  with instead of an already themed intermediate state. Rollback, by contrast, replays the snapshot
+  from the current run so a failure undoes only that run.
+- **Deferred next steps.** Optional features that had to be skipped (missing `sassc`, no Segoe UI
+  available to import) are collected and printed as actionable suggestions at the end, rather than
+  as warnings that scroll away mid-installation.
+- **Component-level backup and restore.** Seven independently restorable components: `interface`,
+  `wm`, `panel`, `effects`, `background`, `nemo`, `keybindings`.
+  `./uninstall.sh --component nemo` reverts one piece without touching the rest.
+- **Transaction rollback engine.** Each stage registers an undo action; failure or Ctrl+C unwinds
+  the stack in reverse and replays the snapshot. `SIGINT` and `SIGTERM` are handled, not just
+  errors.
+- **Full CLI.** `--dry-run`, `--dark`, `--accent`, `--panel-height`, `--panel-position`,
+  `--no-center`, `--no-fonts`, `--no-wallpaper`, `--no-panel`, `--no-nemo`, `--verify-only`,
+  `--force`, `--yes`, `--debug`, `--config`.
+- **Configuration validation.** Enums and integer ranges are checked before anything is modified,
+  so a typo aborts the run instead of producing a broken desktop.
+- **Safe config parser.** `KEY=value` parsing with `printf -v`; configuration files are never
+  sourced or evaluated. Covered by a shell-injection unit test.
+- **Path allow-list.** Every deletion passes `path_is_managed`, so files that are not ours cannot
+  be removed even if the manifest is wrong.
+- **Test suite** (`tests/run-tests.sh`): `bash -n`, ShellCheck with `-x`, theme naming, config
+  parsing, panel layout idempotency, path safety, repository completeness, CLI surface.
+- **Preflight and postflight verification** covering disk space, schema availability, directory
+  permissions, installed files, applied settings and desktop health.
+- Windows shortcuts that Mint does not ship: `Super+I` (settings) and `Ctrl+Shift+Esc` (task
+  manager), merged into `custom-list` without disturbing existing user shortcuts.
+- Nemo performance tuning: local-only thumbnails and item counts, 64 MiB thumbnail ceiling.
+- Typography settings: subpixel antialiasing and slight hinting, matching Windows text rendering.
+- GTK4/libadwaita theme linking so modern apps follow the theme.
+- `CONTRIBUTING.md`, `SECURITY.md`, `config/README.md`, `assets/*/README.md`.
+- Progress bars, spinners and a step counter in the installer UI.
+- `logs/latest` and `backup/latest` convenience symlinks into the XDG runtime directories.
+
+### Changed
+
+- **Project layout** now follows the standard open-source shape: `config/`, `lib/`, `assets/`,
+  `logs/`, `backup/`, `tests/`.
+- **Configuration** moved from a single `config.conf` to `config/default.conf` plus a git-ignored
+  `config/user.conf` for overrides, so user settings survive `git pull`.
+- **Applet config path** corrected to `~/.config/cinnamon/spices/`; `~/.cinnamon/configs/` is
+  legacy on Cinnamon 6.x and is now only backed up, not written.
+- Default workspace count reduced from 4 to 2, matching Windows' single-desktop default more
+  closely while keeping Expo useful.
+- Window effect speed defaults to fast, matching Windows 11's short transitions.
+- Alt+Tab defaults to `icons+preview`.
+- Downloads are atomic: written to `.part` and moved into place only after a size check, so a
+  partial transfer can never be mistaken for a complete one.
+- `curl` is restricted to `--proto '=https' --tlsv1.2`.
+- Runtime data moved entirely out of the repository tree into XDG directories.
+
+### Fixed
+
+- **Icon uninstall leaked data.** The upstream icon installer creates hidden shared base
+  directories (`.Fluent-base`, `.Fluent-light-base`, `.Fluent-dark-base`) that the visible themes
+  symlink into. These were not tracked, so uninstalling left hundreds of megabytes behind and
+  turned the remaining themes into dangling links. They are now tracked and removed.
+- **Start icon never appeared.** The bundled SVGs carried a non-ASCII character ahead of the root
+  element, which made GdkPixbuf's content sniffing reject the file — silently, leaving the Mint
+  logo in place. The artwork is now strict ASCII with the `<svg>` element first, the installer
+  rasterises each icon before installing it, and the menu applet is pointed at an absolute path so
+  it cannot pick up a stale icon-theme cache entry. A test rasterises the artwork on every run.
+- **A re-run could not refresh a broken icon.** Writing an unchanged value emits no change event, so
+  an applet that once failed to load an icon kept showing the old one forever. `--force` now clears
+  the value before rewriting it.
+- **Stray separator next to the start button.** With a centered window list the separator applet was
+  left stranded in the left zone; separators now move to the right zone, ahead of the tray.
+- **`find` inside command substitution could trigger a rollback.** With `set -E` an inherited `ERR`
+  trap fired for non-zero exits that the caller already handled, aborting healthy installs. Traps
+  now ignore subshell failures and the affected calls are explicitly tolerant.
+- **`grep -q` in a pipeline could misreport results.** Under `pipefail`, `grep -q` exiting early
+  gives the producer `SIGPIPE` (141), which made font, schema-key and package checks report false
+  negatives. These now capture output and match in the shell.
+- **`sudo` could hang a non-interactive run.** Optional package installation now probes with
+  `sudo -n` and skips with a clear message when no TTY is available.
+- **Theme name computation** now mirrors upstream's exact rules
+  (`Fluent[-round][-accent][-Light|-Dark]`), including the fact that only the `round` tweak
+  changes the directory name.
+- **Accent colors** are applied to the icon theme as well, not just GTK.
+- Rounded corners, solid, blur and no-border variants now correctly detect that they require
+  `sassc`, and degrade to the standard build with a clear message instead of failing.
+- Pinned apps and favorites are filtered against installed `.desktop` files, including Flatpak and
+  Snap locations, so a missing app cannot produce an empty taskbar slot.
+- Panel geometry preserves the monitor the panel currently lives on.
+- `gsettings` writes are skipped when the value is already correct, making re-runs genuinely silent
+  and much faster.
+
+### Security
+
+- Installer refuses to run as root.
+- Log files are created with mode 600.
+- See [SECURITY.md](SECURITY.md) for the full model.
+
+## [1.0.0] — 2026-07-25
+
+Initial release: Fluent theme, icons and cursors, wallpapers, Cinnamon and Nemo tweaks, a
+timestamped backup, logging and an uninstaller.
+
+[2.1.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.1.0
+[2.0.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.0.0
+[1.0.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v1.0.0

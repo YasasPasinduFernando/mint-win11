@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>mint-win11 start button for light panels</title>
+  <desc>
+    Original artwork for the mint-win11 project: four flat squares in a 2x2
+    grid, deep azure for contrast against a light taskbar. Geometry is tuned
+    for crisp rendering at 24px and 48px. GPL-3.0-or-later, like the rest of
+    the repository. This is not Microsoft artwork.
+  </desc>
+  <g fill="#0078D4">
+    <rect x="6" y="6" width="17" height="17"/>
+    <rect x="25" y="6" width="17" height="17"/>
+    <rect x="6" y="25" width="17" height="17"/>
+    <rect x="25" y="25" width="17" height="17"/>
+  </g>
+</svg>

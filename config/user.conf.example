@@ -1,0 +1,29 @@
+# =============================================================================
+# mint-win11 — user overrides
+# =============================================================================
+# Copy this file to config/user.conf and change only what you need.
+# Any key from config/default.conf can be overridden here.
+#
+#   cp config/user.conf.example config/user.conf
+#
+# config/user.conf is git-ignored, so your settings survive `git pull`.
+# =============================================================================
+
+# Dark Windows 11 look with a purple accent
+#COLOR_SCHEME=dark
+#THEME_ACCENT=purple
+
+# Taller taskbar, keep the window list left aligned like Windows 10
+#PANEL_HEIGHT=52
+#CENTER_TASKBAR=false
+
+# Single-line clock instead of the Windows 11 stacked time/date
+#CLOCK_STACKED=false
+
+# Prefer single click, Windows Explorer style compact listing
+#NEMO_SINGLE_CLICK=true
+
+# Never touch fonts or wallpapers
+#INSTALL_FONTS=never
+#APPLY_FONTS=false
+#WALLPAPER_SOURCE=none
