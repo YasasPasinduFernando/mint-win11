@@ -3,15 +3,17 @@
   <title>mint-win11 start button, neutral panel variant</title>
   <desc>
     Original artwork for the mint-win11 project: four flat squares in a 2x2
-    grid. Geometry is tuned for crisp rendering: at the applet size of 24px
-    the 2-unit gap rasterises as a clean 1px line, and at 48px (HiDPI 2x)
-    every edge lands on an integer pixel. GPL-3.0-or-later, like the rest of
-    the repository. This is not Microsoft artwork.
+    grid. The 4/18/4 geometry (margin/square/gap) is chosen so that at the
+    applet size of 24px every edge lands exactly on an integer pixel
+    (2/9/2) and at 48px (HiDPI 2x) the drawing needs no scaling at all,
+    so the logo rasterises with no anti-aliased soft edges at either size.
+    GPL-3.0-or-later, like the rest of the repository. This is not
+    Microsoft artwork.
   </desc>
   <g fill="#0078D4">
-    <rect x="6" y="6" width="17" height="17"/>
-    <rect x="25" y="6" width="17" height="17"/>
-    <rect x="6" y="25" width="17" height="17"/>
-    <rect x="25" y="25" width="17" height="17"/>
+    <rect x="4" y="4" width="18" height="18"/>
+    <rect x="26" y="4" width="18" height="18"/>
+    <rect x="4" y="26" width="18" height="18"/>
+    <rect x="26" y="26" width="18" height="18"/>
   </g>
 </svg>

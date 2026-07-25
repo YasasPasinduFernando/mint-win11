@@ -350,6 +350,11 @@ panel_apply_applet_settings() {
   panel_applet_set "grouped-window-list@cinnamon.org" "group-apps" "true"
   panel_applet_set "grouped-window-list@cinnamon.org" "title-display" "1"
   panel_applet_set "grouped-window-list@cinnamon.org" "show-apps-order-hotkey" "\"<Super>grave\""
+  # Windows 11 marks extra windows with an indicator line, never a numeric
+  # badge; the count badge is the one element that most reads as "not Windows"
+  panel_applet_set "grouped-window-list@cinnamon.org" "enable-window-count-badges" "false"
+  # Hover thumbnails ease in like the real taskbar previews
+  panel_applet_set "grouped-window-list@cinnamon.org" "animate-thumbnails" "true"
 
   if [[ -n "${PINNED_APPS}" ]]; then
     local resolved

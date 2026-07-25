@@ -11,6 +11,7 @@ config/user.conf
 assets/themes/*
 !assets/themes/README.md
 !assets/themes/*.css
+!assets/themes/*.svg
 assets/icons/*
 !assets/icons/README.md
 !assets/icons/*.svg

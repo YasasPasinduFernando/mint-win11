@@ -5,6 +5,49 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] — 2026-07-26
+
+A final taskbar and window-switching polish pass. No installer, backup,
+rollback or test logic changed.
+
+### Added
+
+- **Windows 11 taskbar state indicators.** Focused apps get the wide accent
+  pill, running apps the small grey dot, both centered under the icon with
+  the same 4px bottom gap Windows uses. St paints neither per-side borders
+  nor positioned gradients, so the pills are tiny SVGs placed with
+  `background-position`; they live in the theme's own assets folder and are
+  removed with it on uninstall.
+- **Win+Tab opens Scale**, Cinnamon's window overview and the closest native
+  match to the Windows 11 Task View (Expo shows workspaces, not windows).
+  The stock `Ctrl+Alt+Down` binding is kept alongside, and the key is part
+  of the keybindings backup component.
+
+### Changed
+
+- **Start logo geometry.** The 2x2 squares now use a 4/18/4
+  margin/square/gap grid: at the applet's 24px every edge lands on an
+  integer pixel (2/9/2), verified to rasterise with zero anti-aliased
+  pixels. The old 6/17/2 grid produced 8.5px squares at 24px, which is why
+  the logo looked soft and washed out.
+- **Taskbar buttons.** No more numeric window-count badges (Windows marks
+  extra windows with indicators, never numbers), 38px icon-only buttons
+  (7px side padding around the 24px icon, matching Win11's button
+  proportions), and animated hover thumbnails.
+- **Alt+Tab switcher.** Style is now `icons+thumbnails` — app icons,
+  window titles and a live thumbnail in one popup — restyled as a Windows
+  11 card: rounded 8px surface, hairline border, fluent shadow, rounded
+  item plates with 150ms hover transitions and accent-outlined selection.
+- **Dark mode tray contrast.** Tray glyphs and the clock are pure white on
+  the dark taskbar instead of 87% white, matching Windows 11 dark.
+
+### Verified
+
+- Fluent icon lookups resolve to exact-size or scalable SVGs inside the
+  theme (no bitmap upscaling), symbolic icons are only used where panels
+  expect them, the icon cache is valid, and `Inherits=hicolor` is correct:
+  hicolor is what carries the app-shipped fullcolor icons.
+
 ## [2.2.0] — 2026-07-26
 
 A Fluent UI polish pass driven by target mockups: every shell surface now
@@ -186,6 +229,7 @@ A full rewrite around a component-based backup engine and a transactional instal
 Initial release: Fluent theme, icons and cursors, wallpapers, Cinnamon and Nemo tweaks, a
 timestamped backup, logging and an uninstaller.
 
+[2.3.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.3.0
 [2.2.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.2.0
 [2.1.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.1.0
 [2.0.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.0.0

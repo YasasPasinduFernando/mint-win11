@@ -16,7 +16,7 @@ MW_LIB_COMMON=1
 # Project identity
 # -----------------------------------------------------------------------------
 MW_NAME="mint-win11"
-MW_VERSION="2.2.0"
+MW_VERSION="2.3.0"
 
 # -----------------------------------------------------------------------------
 # Repository layout (MW_ROOT is exported by install.sh / uninstall.sh)

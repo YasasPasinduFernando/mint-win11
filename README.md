@@ -72,7 +72,10 @@ directory, everything is backed up first, and everything can be undone with one 
 
 ### Desktop behavior
 
-- Windows-style Alt+Tab (`icons+preview`), Snap Assist style edge tiling, no hot corners.
+- Windows-style Alt+Tab (`icons+thumbnails`: app icons, window titles and a live preview in one
+  rounded card), Snap Assist style edge tiling, no hot corners.
+- `Super+Tab` opens Scale, Cinnamon's window overview — the closest native match to the Windows 11
+  Task View. The stock `Ctrl+Alt+Down` binding keeps working.
 - Short, subtle window animations at Windows-like speed.
 - Two workspaces instead of four, Expo shown as a grid.
 - `Super+I` for settings and `Ctrl+Shift+Esc` for the task manager, added without disturbing the

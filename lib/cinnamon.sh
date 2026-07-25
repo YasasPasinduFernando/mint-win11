@@ -93,6 +93,12 @@ cinnamon_apply_hotcorners() {
 # Mint already provides Super+E (files) and Super+D (show desktop).
 # -----------------------------------------------------------------------------
 cinnamon_apply_keybindings() {
+  # Win+Tab opens Scale, Cinnamon's window overview and the closest native
+  # match to the Windows 11 Task View (Expo shows workspaces, not windows).
+  # The stock Ctrl+Alt+Down binding is kept alongside.
+  gset org.cinnamon.desktop.keybindings.wm switch-to-workspace-down \
+    "['<Control><Alt>Down', '<Super>Tab']"
+
   local -a wanted=()
 
   # name|command|binding

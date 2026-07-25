@@ -209,18 +209,54 @@
   background-color: rgba(32, 32, 32, 0.92);
 }
 
+/* The 7px side padding reproduces Windows 11's ~38px button around a 24px
+   icon. The two-class selectors are needed to out-rank the theme's own
+   ".grouped-window-list-item-box.bottom { padding: 0 2px }". */
 .grouped-window-list-item-box {
   border-radius: 4px;
-  margin: 3px 2px;
   transition-duration: 150ms;
+}
+
+.grouped-window-list-item-box.top,
+.grouped-window-list-item-box.bottom,
+.grouped-window-list-item-box.left,
+.grouped-window-list-item-box.right {
+  padding: 0 7px;
 }
 
 .grouped-window-list-item-box:hover {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.grouped-window-list-item-box:active:hover,
+/* Windows 11 state indicators, as positioned pill images. St paints
+   neither per-side borders nor positioned gradients, but it does place a
+   background-image at a pixel offset. The buttons are icon-only and
+   therefore a constant 38x48 (24px icon + 7px side padding on the 48px
+   panel), so the offsets below center each pill with a 4px bottom gap.
+   The pill files are copied into the theme's assets folder by the
+   installer alongside this stylesheet. */
+
+/* Running (GWL adds :active when the app has open windows): small dot. */
+.grouped-window-list-item-box:active {
+  background-color: transparent;
+  background-image: url("assets/mw-pill-run.svg");
+  background-position: 16px 41px;
+  background-repeat: no-repeat;
+}
+
+.grouped-window-list-item-box:active:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Focused window: wider accent pill plus the subtle plate Win11 shows. */
 .grouped-window-list-item-box:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: url("assets/mw-pill-focus.svg");
+  background-position: 11px 41px;
+  background-repeat: no-repeat;
+}
+
+.grouped-window-list-item-box:focus:hover {
   background-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -249,9 +285,61 @@
   background-color: rgba(255, 255, 255, 0.14);
 }
 
+/* Windows 11 dark paints tray glyphs and the clock in pure white; the
+   theme's 87% white reads slightly grey against the #202020 taskbar. */
+.applet-box,
+.applet-icon,
+.applet-label {
+  color: #ffffff;
+}
+
 /* Win11 tooltips: small rounded card */
 #Tooltip {
   border-radius: 4px;
   padding: 6px 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Alt+Tab switcher: the Windows 11 centered card -- rounded surface,  */
+/* hairline border, fluent shadow, soft selection.                     */
+/* ------------------------------------------------------------------ */
+
+.switcher-list {
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #202020;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* A constant transparent border keeps every cell the same size whether it
+   is plain, hovered, selected or outlined -- no layout jumps. */
+.switcher-list .item-box {
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  transition-duration: 150ms;
+}
+
+.switcher-list .item-box:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.switcher-list .item-box:outlined {
+  padding: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.switcher-list .item-box:selected {
+  color: rgba(255, 255, 255, 0.87);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid #4CC2FF;
+}
+
+.switcher-list .thumbnail-box {
+  padding: 4px;
+  spacing: 6px;
 }
 /* mint-win11 appmenu overrides -- END */

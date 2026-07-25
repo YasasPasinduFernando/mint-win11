@@ -171,6 +171,16 @@ theme_style_mint_menu() {
   for dir in "${MW_THEMES_DIR}/${name}" "${HOME}/.local/share/themes/${name}"; do
     css="${dir}/cinnamon/cinnamon.css"
     [[ -f "${css}" ]] || continue
+
+    # Taskbar state pills referenced by the stylesheet. They live inside the
+    # theme's own assets folder, so uninstall removes them with the theme.
+    if [[ -d "${dir}/cinnamon/assets" ]]; then
+      cp -f "${MW_ASSETS_DIR}/themes/pill-run-${scheme}.svg" \
+        "${dir}/cinnamon/assets/mw-pill-run.svg" 2>/dev/null || true
+      cp -f "${MW_ASSETS_DIR}/themes/pill-focus-${scheme}.svg" \
+        "${dir}/cinnamon/assets/mw-pill-focus.svg" 2>/dev/null || true
+    fi
+
     if grep -q 'mint-win11 appmenu overrides' "${css}"; then
       if cmp -s <(sed -n '/mint-win11 appmenu overrides -- BEGIN/,/mint-win11 appmenu overrides -- END/p' "${css}") "${override}"; then
         log_debug "menu styles already current in ${name}"

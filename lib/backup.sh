@@ -140,6 +140,7 @@ MW_BK_KEYBINDINGS=(
   "org.cinnamon.desktop.keybindings.media-keys terminal"
   "org.cinnamon.desktop.keybindings.wm show-desktop"
   "org.cinnamon.desktop.keybindings.wm panel-run-dialog"
+  "org.cinnamon.desktop.keybindings.wm switch-to-workspace-down"
 )
 
 # Ordered list of every component this project can back up and restore
