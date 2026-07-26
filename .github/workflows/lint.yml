@@ -2,8 +2,9 @@ name: Lint
 
 on:
   push:
-    branches: [main, master, ui-polish]
+    branches: [main]
   pull_request:
+    branches: [main]
 
 permissions:
   contents: read

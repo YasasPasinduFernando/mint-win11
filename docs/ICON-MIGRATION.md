@@ -12,7 +12,7 @@ Migration completed. Application, places, devices, MIME and desktop icons now us
 application icon directories were removed; Fluent cursors were kept. Inheritance is
 `Inherits=hicolor` only.
 
-Success is declared with the before/after evidence under this directory.
+Release screenshots for the current icon theme live in [`screenshots/`](screenshots/).
 
 ## Category verification
 

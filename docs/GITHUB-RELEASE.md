@@ -1,24 +1,35 @@
 # GitHub release package (v1.0.0)
 
-Copy-paste helpers for the first public release.
+Copy-paste helpers for the first public release. Replace `<OWNER>` with your GitHub user or organisation.
 
-## Repository description (short)
+## Repository description (≤350 characters)
 
-> Windows 11–style desktop for Linux Mint 22.3 Cinnamon — reversible, no root, no Microsoft asset downloads.
+```
+Windows 11–style desktop for Linux Mint 22.3 Cinnamon — Fluent theme, Win11 icons, centered taskbar, reversible installer. No root. No Microsoft asset downloads.
+```
 
-## Topics
+## Topics (suggested)
 
 ```
 linux-mint
 cinnamon
 windows-11
 desktop-customization
-fluent
-bash
-rice
+fluent-design
 gtk-theme
 icon-theme
-linux
+bash
+linux-desktop
+rice
+theme
+nemo
+taskbar
+open-source
+gplv3
+dotfiles
+desktop-environment
+linux-mint-cinnamon
+transformation-pack
 ```
 
 ## Release title
@@ -27,31 +38,17 @@ linux
 v1.0.0 — Windows 11 Transformation Pack for Linux Mint Cinnamon
 ```
 
-## Release summary
+## Social preview recommendation
 
-```markdown
-First public release of **mint-win11**.
+Use a **1280×640** (or 1280×640+) crop of `docs/screenshots/desktop-light.png` or `docs/screenshots/start-menu.png` with a short overlay title:
 
-Transform Linux Mint 22.3 Cinnamon into a clean Windows 11–inspired desktop:
-Fluent theme, Win11 icons, centered taskbar, Explorer-like Nemo defaults, and
-optional import of *your own* Windows fonts/cursors.
+> mint-win11 — Windows 11 style for Linux Mint Cinnamon
 
-### Install
-```bash
-git clone https://github.com/<OWNER>/mint-win11.git
-cd mint-win11
-./install.sh
-```
+Avoid screenshots that show personal files, hostnames, or third-party chat apps. Set the image under **Settings → General → Social preview**.
 
-### Notes
-- Fully reversible (`./uninstall.sh`)
-- Microsoft fonts/cursors are never downloaded
-- Cinnamon ≠ Windows — see README known limitations
-```
+## Release body
 
-## Visibility
-
-Recommend **public**.
+Use [`../RELEASE-NOTES.md`](../RELEASE-NOTES.md) as the GitHub release description.
 
 ## Git tags
 
@@ -60,8 +57,4 @@ git tag -a v1.0.0 -m "mint-win11 v1.0.0"
 git push origin v1.0.0
 ```
 
-Also keep branch `main` (rename from `ui-polish` when publishing).
-
-## First release version
-
-**v1.0.0** (semantic versioning; this tag is the baseline).
+Default branch should be **`main`**.

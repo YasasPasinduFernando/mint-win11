@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
 ## [1.0.0] — 2026-07-26
 
 First public release.
@@ -23,8 +25,9 @@ First public release.
 - Optional MenuEleven start menu with original start glyph
 - Nemo Explorer-oriented defaults and CSS polish
 - Timestamped settings backups, crash rollback, component restore, dry-run mode
-- ShellCheck-clean Bash modules, automated test suite
+- ShellCheck-clean Bash modules and automated test suite
 - GitHub issue/PR templates and lint workflow
+- Release screenshot gallery under `docs/screenshots/`
 
 ### Changed
 
@@ -34,8 +37,8 @@ First public release.
 
 ### Removed
 
-- Application-specific IDE launcher/icon hacks (kept the pack generic)
-- Development audit drafts and machine-local cache/symlink artefacts from the tree
+- Application-specific IDE launcher/icon hacks (pack stays generic)
+- Development audit drafts, machine-local metrics, and duplicate screenshot trees
 
 ### Fixed
 
@@ -43,11 +46,10 @@ First public release.
 - win2xcur bootstrap on Mint without apt `python3-venv` (`venv --without-pip` + get-pip)
 - Panel pin list no longer injects application-specific desktop IDs
 
-### Known limitations
+### Security
 
-- Not pixel-identical to Windows 11 (Cinnamon compositor and shell limits)
-- Exact Microsoft cursors/fonts require a local Windows install
-- No mica blur, no real Win11 Start menu, Nemo ≠ Explorer
-- Supported target is Linux Mint 22.3 Cinnamon only
+- No Microsoft fonts or cursors are downloaded or redistributed
+- Downloads limited to hardcoded upstream GitHub project URLs with verification
 
+[Unreleased]: https://github.com/<OWNER>/mint-win11/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/<OWNER>/mint-win11/releases/tag/v1.0.0
