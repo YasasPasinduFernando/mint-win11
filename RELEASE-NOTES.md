@@ -1,61 +1,29 @@
-# mint-win11 1.0.0 — Release notes
+# Release notes — v1.0.0
 
-**Windows 11 Transformation Pack for Linux Mint 22.3 Cinnamon**
+**mint-win11** first public release: a reversible Windows 11–style makeover for
+**Linux Mint 22.3 Cinnamon**.
 
-A reversible, evidence-driven visual pack. It makes Cinnamon *feel* like
-Windows 11. It does not claim to *be* Windows 11.
+## Highlights
 
-## Installation summary
+- Fluent theme + Win11 icons + Fluent pointers (optional Windows cursor import)
+- Centered 48px taskbar, optional MenuEleven start layout
+- Nemo Explorer-oriented defaults
+- Full backup, dry-run, crash rollback, and one-command uninstall
+- No root required for the core install; Microsoft fonts/cursors never downloaded
+
+## Install
 
 ```bash
-git clone <this-repo> && cd mint-win11
+git clone https://github.com/<OWNER>/mint-win11.git
+cd mint-win11
 ./install.sh
 ```
 
-Useful flags: `--dark`, `--accent purple`, `--dry-run`, `--yes`, `--force`.
+## Honest limits
 
-Full rollback:
+This is still Cinnamon. Expect a strong visual approximation, not a Windows clone.
+See the README “Known limitations” section.
 
-```bash
-./uninstall.sh
-```
+## Thanks
 
-| Component | Default |
-|-----------|---------|
-| GTK / Cinnamon / borders | Fluent-round (light or dark) |
-| Icons | Win11-icon-theme (`Win11`) |
-| Cursors | Fluent; or `Win11-cursors` if Windows `Cursors` is mounted |
-| Fonts | Segoe UI / Variable if Windows `Fonts` is mounted; else Noto Sans |
-| Taskbar | 48px bottom, centered Start + window list, solid surface |
-| Start menu | MenuEleven when available |
-| File manager | Nemo with Explorer-like CSS metrics |
-
-Microsoft fonts and cursors are **never downloaded**. Mount a Windows install
-you already own and re-run to import them.
-
-## What 1.0 polishes
-
-- Nemo selection, sidebar width (248px), toolbar/breadcrumb/list-header spacing
-  aligned to Win11 Explorer ~100% DPI measurements
-- Taskbar clock/tray micro-spacing
-- Shell popup / combo-menu radii at 8px
-
-## Known Cinnamon limitations (honest)
-
-1. **No mica / acrylic blur** on the panel or Start — St cannot blur the wallpaper behind the panel without washing icons.
-2. **No real Windows Start menu** — MenuEleven is the closest maintained applet.
-3. **No Windows Task View** — Scale / Expo only.
-4. **No Muffin corner-radius API** — window CSD radius comes from Fluent-round (~8px), not pixel-tunable.
-5. **Nemo ≠ File Explorer** — no Home gallery, command bar, or Explorer navigation semantics.
-6. **Quick Settings** flyout does not exist; tray icons stay separate applets.
-7. **Segoe / Windows cursors** require a mounted Windows partition.
-8. **Not trademark-identical** — Start glyph is original artwork, not the Microsoft logo.
-
-## Validation
-
-- Unit / shellcheck suite: unchanged, expected green
-- Before / after screenshots: `assets/screenshots/v1-release/`
-
-## License
-
-See [LICENSE](LICENSE). Upstream Fluent / Win11-icon-theme retain their own licences.
+Upstream theme authors (Fluent, Win11-icon-theme) and early testers.

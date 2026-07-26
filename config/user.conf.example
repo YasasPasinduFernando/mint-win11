@@ -33,3 +33,8 @@
 
 # Always keep Fluent cursors even if a Windows partition is mounted
 #USE_WINDOWS_CURSORS=never
+
+# Or point at a copied Windows\Cursors folder and force conversion
+#USE_WINDOWS_CURSORS=force
+#WINDOWS_CURSORS_DIR=/media/$USER/OS/Windows/Cursors
+#CURSOR_SIZE=32

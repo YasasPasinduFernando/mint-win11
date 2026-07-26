@@ -92,11 +92,12 @@ deps_apt_installed() {
 deps_install_apt() {
   local requested=("$@")
   local -a missing=()
-  local pkg
 
-  for pkg in "${requested[@]}"; do
-    deps_apt_installed "${pkg}" || missing+=("${pkg}")
-  done
+  mapfile -t missing < <(deps_apt_missing "${requested[@]}")
+  # Drop empty line mapfile can produce when nothing is missing
+  if (( ${#missing[@]} == 1 )) && [[ -z "${missing[0]:-}" ]]; then
+    missing=()
+  fi
 
   if (( ${#missing[@]} == 0 )); then
     log_debug "apt packages already installed: ${requested[*]}"

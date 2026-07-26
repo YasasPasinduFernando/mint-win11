@@ -1,0 +1,44 @@
+name: Lint
+
+on:
+  push:
+    branches: [main, master, ui-polish]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: ShellCheck + bash -n
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: bash -n (syntax)
+        run: |
+          set -euo pipefail
+          mapfile -t scripts < <(find . -type f \( -name '*.sh' -o -name 'install.sh' -o -name 'uninstall.sh' \) \
+            ! -path './.git/*' ! -path './.cache/*')
+          for f in "${scripts[@]}"; do
+            bash -n "$f"
+            echo "OK bash -n $f"
+          done
+
+      - name: ShellCheck
+        run: |
+          set -euo pipefail
+          mapfile -t scripts < <(find . -type f -name '*.sh' ! -path './.git/*' ! -path './.cache/*')
+          scripts+=(install.sh uninstall.sh)
+          # Deduplicate
+          printf '%s\n' "${scripts[@]}" | sort -u | while read -r f; do
+            [[ -f "$f" ]] || continue
+            shellcheck -x "$f"
+            echo "OK shellcheck $f"
+          done
+
+      - name: Unit tests
+        run: bash tests/run-tests.sh

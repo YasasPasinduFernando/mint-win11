@@ -1,62 +1,47 @@
-# Security Policy
+# Security policy
 
 ## Supported versions
 
 | Version | Supported |
 |---------|-----------|
-| 2.x     | yes       |
-| 1.x     | no        |
+| 1.0.x   | Yes |
+| < 1.0   | No |
 
 ## Reporting a vulnerability
 
-Please report security issues privately through GitHub's **Report a vulnerability** button on the
-Security tab, rather than opening a public issue.
+Please **do not** open a public GitHub issue for security problems.
 
-Include the affected file and function, how to reproduce it, and what an attacker could achieve.
-Expect an acknowledgement within 72 hours and a fix or a plan within 14 days for anything
-confirmed.
+Report privately via GitHub **Security Advisories** on this repository
+(“Report a vulnerability”), or email the maintainer address listed on the
+GitHub profile / release notes if advisories are unavailable.
 
-## Security design
+Include:
 
-These properties are deliberate and should be treated as invariants. A change that breaks one of
-them is a security bug.
+- Affected version / commit
+- Steps to reproduce
+- Impact (what an attacker could do)
+- Any suggested fix
 
-**No privilege escalation by default.** The installer refuses to run as root. `sudo` is used only
-if you accept the optional package prompt, and only to run `apt-get install` with a fixed package
-list.
+You should receive an acknowledgement within **14 days**. We will coordinate a
+fix release before public disclosure when possible.
 
-**No arbitrary code from configuration.** `config_load_file` parses `KEY=value` lines with a
-regular expression and assigns with `printf -v`. It never sources or evaluates the file, so a
-malicious or corrupted config cannot execute commands. There is a unit test for this.
+## Security model (what this project does)
 
-**No arbitrary code from the network.** Downloads go only to the hardcoded upstream URLs in
-`lib/common.sh` and `lib/wallpaper.sh`. `curl` is invoked with `--proto '=https' --tlsv1.2`, so a
-redirect to a plaintext or non-HTTPS protocol is refused. Archives are extracted into a cache
-directory and their layout is validated before anything is executed.
+- Installs only into the **user home directory** by default
+- Downloads only from **hardcoded upstream URLs** (GitHub projects listed in `lib/common.sh`), with URL verification before fetch
+- Never downloads Microsoft fonts or cursors
+- Never runs as a persistent daemon
+- Never modifies system packages unless you explicitly confirm an optional `apt` install
+- Keeps a backup of settings before changes; failed installs attempt rollback
 
-**Deletion is allow-listed.** Every removal passes through `safe_rm`, which calls
-`path_is_managed`. Only paths matching known patterns under `~/.themes`,
-`~/.local/share/icons`, our wallpaper and font directories, and our own GTK4 links can be deleted.
-`$HOME`, `/`, and anything under `/usr` are rejected outright.
+## What this project is not
 
-**Backups are private.** Log files are created with mode 600. Backups live under
-`~/.local/share/mint-win11/` and inherit your home directory's permissions.
-
-**No persistent components.** The pack installs no services, timers, cron jobs or autostart
-entries. Once the script exits there is no attack surface left running.
-
-## Third party code
-
-The installer downloads and runs the official installers from
-[Fluent-gtk-theme](https://github.com/vinceliuice/Fluent-gtk-theme),
-[Fluent-icon-theme](https://github.com/vinceliuice/Fluent-icon-theme) (cursors), and
-[Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme). Those scripts execute with
-your user privileges. We pin to the projects' official release archives over HTTPS and verify the
-archive layout, but we do not audit their contents on every release. If you need a stronger
-guarantee, clone them yourself, review them, and point the cache at your reviewed copies.
+- Not a sandbox for untrusted themes — review upstream Fluent / Win11-icon-theme releases
+- Not responsible for third-party Cinnamon Spices (e.g. MenuEleven) beyond optional install
+- Not a guarantee against malicious local configuration in `config/user.conf` you edit yourself
 
 ## Out of scope
 
-- Vulnerabilities in upstream Fluent projects — please report those to their maintainers.
-- Anything requiring an attacker to already have write access to your home directory.
-- Cosmetic issues in themes.
+- Compromise of your user account or session bus
+- Bugs solely in upstream themes or Cinnamon itself
+- Social-engineering via fake forks of this repository — always clone from the official URL

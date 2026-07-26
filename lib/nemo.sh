@@ -87,12 +87,35 @@ nemo_apply_behavior() {
   fi
   gset org.nemo.window-state start-with-sidebar true
   gset org.nemo.window-state start-with-status-bar true
-  # Win11 Explorer nav pane is ~248px at 100% scale — stops "My Compu…" truncation.
-  gset org.nemo.window-state sidebar-width 248
+  nemo_seed_sidebar_width
   gset org.nemo.window-state side-pane-view "places"
   gset org.nemo.window-state my-computer-expanded true
   gset org.nemo.window-state devices-expanded true
   gset org.nemo.window-state network-expanded true
+}
+
+# -----------------------------------------------------------------------------
+# nemo_seed_sidebar_width — Win11-like default without fighting user resizes
+#
+# Root cause of "sidebar not persistent": Nemo already saves the paned width to
+# org.nemo.window-state sidebar-width (dconf) whenever the user drags the
+# splitter. Schema default is 170. We previously forced 248 on every apply,
+# which overwrote the user's value on each install/re-run.
+#
+# Fix: only seed 248 when the key is still at Nemo's stock default. Never
+# auto-collapse, auto-shrink, or reset a user-chosen width.
+# -----------------------------------------------------------------------------
+nemo_seed_sidebar_width() {
+  local current
+  current="$(gget org.nemo.window-state sidebar-width)"
+  current="${current//\'/}"
+  # Stock Nemo default from org.nemo.gschema.xml
+  if [[ "${current}" == "170" ]]; then
+    gset org.nemo.window-state sidebar-width 248
+    log_debug "seeded sidebar-width 248 (was Nemo default 170)"
+  else
+    log_debug "keeping user sidebar-width=${current}"
+  fi
 }
 
 # -----------------------------------------------------------------------------

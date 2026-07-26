@@ -185,9 +185,10 @@ purge_runtime_data() {
 
   is_dry_run && { log_info "[dry-run] would purge ${MW_DATA_DIR} and ${MW_CACHE_DIR}"; return 0; }
 
-  rm -rf "${MW_CACHE_DIR}"
+  download_cache_clear
   rm -rf "${MW_BACKUP_ROOT}"
   rm -rf "${MW_STATE_DIR}"
+  rm -rf "${MW_LOG_DIR}"
   rm -f "${MW_ROOT}/logs/latest" "${MW_ROOT}/backup/latest" 2>/dev/null || true
   log_success "Runtime data purged"
 }
@@ -211,6 +212,12 @@ main() {
   fi
 
   detect_environment
+
+  if is_installed; then
+    log_info "Removing an existing ${MW_NAME} installation"
+  else
+    log_info "No install state file found — restoring settings from backup if available"
+  fi
 
   local session
   if ! session="$(backup_resolve "${MW_BACKUP_CHOICE}")" || [[ -z "${session}" ]]; then

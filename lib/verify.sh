@@ -92,7 +92,7 @@ verify_files() {
   local theme icons cursor
   theme="$(theme_name)"
   icons="$(icon_variant_name)"
-  cursor="$(cursor_variant_name)"
+  cursor="$(cursor_active_name)"
 
   verify_check "GTK/Cinnamon theme files: ${theme}" \
     "$( theme_is_present "${theme}" && echo 0 || echo 1 )"
@@ -100,6 +100,8 @@ verify_files() {
     "$( icons_is_present "${icons}" && echo 0 || echo 1 )"
   verify_check "Cursor theme files: ${cursor}" \
     "$( cursor_is_present "${cursor}" && echo 0 || echo 1 )"
+  verify_check "Core pointer roles present (${cursor})" \
+    "$( cursor_verify_roles && echo 0 || echo 1 )"
 
   # Window borders come from the metacity part of the theme
   local dir found=1
@@ -121,7 +123,7 @@ verify_settings() {
   local theme icons cursor
   theme="$(theme_name)"
   icons="$(icon_variant_name)"
-  cursor="$(cursor_variant_name)"
+  cursor="$(cursor_active_name)"
 
   verify_setting org.cinnamon.desktop.interface gtk-theme    "${theme}"  "GTK theme"
   verify_setting org.cinnamon.theme             name         "${theme}"  "Cinnamon theme"

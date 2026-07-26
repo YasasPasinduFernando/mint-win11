@@ -101,7 +101,7 @@
   padding: 10px 0 8px 0;
   background-color: #1c1c1c;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  min-width: 200px;
+  /* No min-width: Nemo persists paned width in gsettings; CSS must not fight it. */
 }
 
 .nemo-window .sidebar row,
@@ -117,7 +117,6 @@
 .nemo-window .sidebar image,
 .nemo-window NemoPlacesSidebar image {
   margin-right: 10px;
-  -gtk-icon-size: 16px;
 }
 
 .nemo-window treeview.view header button,

@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. mint-win11 only supports **Linux Mint 22.3 Cinnamon**.
+  - type: input
+    id: version
+    attributes:
+      label: mint-win11 version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: mint
+    attributes:
+      label: Linux Mint / Cinnamon version
+      description: From `/etc/linuxmint/info` and System Settings → Info
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpt
+      description: From `~/.local/share/mint-win11/logs/` (redact personal paths if you wish)
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `./install.sh --dry-run` or re-read the README troubleshooting section
+          required: false
+        - label: I am on Linux Mint 22.x Cinnamon (not another distro/DE)
+          required: true

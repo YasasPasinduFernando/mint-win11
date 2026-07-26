@@ -454,6 +454,7 @@ path_is_managed() {
     "${MW_WALLPAPER_DIR}"|"${MW_WALLPAPER_DIR}"/*|\
     "${MW_FONTS_DIR}"|"${MW_FONTS_DIR}"/*|\
     "${MW_HICOLOR_APPS}/${MW_NAME}"-*|\
+    "${HOME}/.icons/default"|"${HOME}/.icons/default"/*|\
     "${MW_GTK4_DIR}/assets"|"${MW_GTK4_DIR}/gtk.css"|"${MW_GTK4_DIR}/gtk-dark.css")
       return 0
       ;;
@@ -497,7 +498,7 @@ color_scheme=${COLOR_SCHEME}
 accent=${THEME_ACCENT}
 gtk_theme=$(theme_variant_name)
 icon_theme=$(icon_variant_name)
-cursor_theme=$(cursor_variant_name)
+cursor_theme=$(cursor_active_name)
 panel_height=${PANEL_HEIGHT}
 panel_position=${PANEL_POSITION}
 backup=$(backup_current_path)

@@ -1,7 +1,8 @@
 # Icon migration report — Fluent → Win11-icon-theme
 
 **Date:** 2026-07-26  
-**Pack version:** 2.5.0  
+**Pack version:** 1.0.0  
+
 **Active theme after migration:** GTK `Fluent-round-Light`, icons `Win11`, cursors `Fluent-cursors`
 
 ## Verdict
@@ -85,7 +86,7 @@ size (24/32/48/HiDPI) resolves to scalable fullcolor SVGs.
 | HiDPI | `*@2x` aliases present; 96px requests use scalable |
 | Washed-out places @24 | Fixed by removing greyscale fixed sizes |
 
-Detailed per-icon metrics: [`metrics.json`](./metrics.json).
+Detailed per-icon metrics: [`assets/icon-migration-metrics.json`](assets/icon-migration-metrics.json).
 
 ## Comparison assets
 

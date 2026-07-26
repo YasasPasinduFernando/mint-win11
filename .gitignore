@@ -1,13 +1,15 @@
-# Runtime data — never committed
+# Runtime data under the repo (real data lives in XDG)
 logs/*
 !logs/README.md
 backup/*
 !backup/README.md
+logs/latest
+backup/latest
 
 # User configuration overrides
 config/user.conf
 
-# Downloaded and generated assets
+# Downloaded / generated payloads (keep shipped originals)
 assets/themes/*
 !assets/themes/README.md
 !assets/themes/*.css
@@ -20,7 +22,8 @@ assets/wallpapers/*
 assets/fonts/*
 !assets/fonts/README.md
 
-# Python
+# Caches and bytecode
+.cache/
 __pycache__/
 *.py[cod]
 
@@ -35,3 +38,5 @@ __pycache__/
 *.part
 *.tmp
 *.log
+*.orig
+*.bak

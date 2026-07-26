@@ -40,6 +40,7 @@ MW_BK_INTERFACE=(
   "org.gnome.desktop.interface gtk-theme"
   "org.gnome.desktop.interface icon-theme"
   "org.gnome.desktop.interface cursor-theme"
+  "org.gnome.desktop.interface cursor-size"
   "org.cinnamon.settings-daemon.plugins.xsettings antialiasing"
   "org.cinnamon.settings-daemon.plugins.xsettings hinting"
 )
@@ -117,6 +118,8 @@ MW_BK_NEMO=(
   "org.nemo.window-state start-with-menu-bar"
   "org.nemo.window-state start-with-sidebar"
   "org.nemo.window-state start-with-status-bar"
+  "org.nemo.window-state sidebar-width"
+  "org.nemo.window-state side-pane-view"
   "org.nemo.preferences.menu-config selection-menu-open-in-terminal"
   "org.nemo.preferences.menu-config selection-menu-make-link"
   "org.nemo.preferences.menu-config selection-menu-open-as-root"

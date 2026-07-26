@@ -2,353 +2,238 @@
 
 # mint-win11
 
-**A Windows 11 desktop experience for Linux Mint 22.3 Cinnamon — without giving up Linux.**
+**Windows 11 style for Linux Mint 22.3 Cinnamon — native, reversible, no root.**
 
-[![Shell](https://img.shields.io/badge/shell-bash%205.2-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![ShellCheck](https://img.shields.io/badge/shellcheck-clean-brightgreen)](https://www.shellcheck.net/)
 [![Target](https://img.shields.io/badge/Linux%20Mint-22.3%20Cinnamon-87CF3E?logo=linuxmint&logoColor=white)](https://linuxmint.com/)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
 
 </div>
 
 ---
 
-`mint-win11` restyles Linux Mint 22.3 Cinnamon to look and behave like a clean Windows 11
-installation: a centered 48px taskbar, a Fluent start menu, rounded windows, Win11 icons and
-cursors, Windows 11 wallpapers and Explorer-like file manager defaults.
+`mint-win11` restyles a stock **Linux Mint 22.3 Cinnamon** desktop toward Windows 11:
+centered taskbar, Fluent GTK theme, Win11 icons, Fluent (or imported Windows) pointers,
+Explorer-like Nemo defaults, and optional MenuEleven start layout.
 
-It stays a native Cinnamon desktop the whole time. No shell replacement, no system packages
-swapped out, no background daemons, no root install. Everything happens inside your home
-directory, everything is backed up first, and everything can be undone with one command.
+It stays a real Cinnamon session. No shell replacement, no system package swaps, no
+background daemons. Changes live under your home directory, are backed up first, and
+can be undone with one command.
 
-## Table of contents
+## Screenshots
 
-- [Highlights](#highlights)
-- [What it changes](#what-it-changes)
-- [Requirements](#requirements)
-- [Install](#install)
-- [Configuration](#configuration)
-- [Uninstall and partial restore](#uninstall-and-partial-restore)
-- [How safety works](#how-safety-works)
-- [Architecture](#architecture)
-- [Testing](#testing)
-- [Troubleshooting](#troubleshooting)
-- [FAQ](#faq)
-- [Credits and licensing](#credits-and-licensing)
+| Before | After |
+|--------|-------|
+| ![Before desktop](screenshots/01-before-desktop.png) | ![After desktop](screenshots/02-after-desktop.png) |
 
-## Highlights
+![Side-by-side desktop](screenshots/03-compare-desktop.png)
 
-| | |
-|---|---|
-| **Reversible** | Every setting is snapshotted before it changes. `./uninstall.sh` puts it all back. |
-| **Idempotent** | Run it twice, ten times; the second run detects the existing state and changes nothing. |
-| **Crash safe** | An error or Ctrl+C triggers an automatic rollback. The desktop is never half-converted. |
-| **Component restore** | Undo just the panel, or just Nemo, without touching anything else. |
-| **No root** | Installs into `~/.themes`, `~/.local/share/icons` and friends. `sudo` is only ever offered for optional packages. |
-| **No daemons** | One-shot script. No services, no cron jobs, no polling, zero idle memory cost. |
-| **Legally clean** | Segoe UI is never downloaded. It is copied only from a Windows install you already own. |
-| **Verified** | 60+ preflight and postflight assertions, plus a static-analysis and unit test suite. |
+| Taskbar before | Taskbar after |
+|----------------|---------------|
+| ![Before bar](screenshots/04-before-taskbar.png) | ![After bar](screenshots/05-after-taskbar.png) |
 
-## What it changes
+![Pointer roles](screenshots/07-mouse-cursors.png)
 
-### Appearance
+More detail: [`docs/`](docs/), [`assets/screenshots/`](assets/screenshots/).
 
-- **GTK, Cinnamon and window border theme** — [Fluent](https://github.com/vinceliuice/Fluent-gtk-theme),
-  built from source for your chosen variant: light or dark, nine accent colors, optional rounded
-  corners, solid or transparent panels, optional blur build.
-- **Icons** — [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme) for
-  applications, places, devices and MIME types (`Win11` / `Win11-dark`). Inheritance is
-  patched to `hicolor` only so missing names never fall through to an unrelated pack.
-- **Cursors** — Fluent by default; optional conversion of a mounted
-  `Windows/Cursors` tree with win2xcur into `Win11-cursors` (`USE_WINDOWS_CURSORS=auto`).
-  Microsoft cursors are never downloaded.
-- **Fonts** — Segoe UI / Segoe UI Variable imported only from a mounted
-  `Windows/Fonts` directory; otherwise Noto Sans. Never downloaded.
-- **GTK4 / libadwaita** — linked into `~/.config/gtk-4.0` so modern apps match too.
-- **Nemo** — Explorer-like spacing/selection via a GTK3 CSS sentinel (still Nemo).
-- **Start button** — an original Fluent style start glyph shipped with this repository.
+## Features
 
-### Taskbar
-
-- 48px panel at the bottom, height and position both configurable.
-- **Window list centered**, start button left, tray and clock right — the Windows 11 arrangement,
-  built from Cinnamon's own panel zones.
-- Icon-only grouped window buttons with configurable pinned apps.
-- Optional **MenuEleven** start menu (Cinnamon Spices) for a Windows 11-style layout
-  (search top, pinned grid, Recommended). Still a Cinnamon applet, not Windows Start.
-- Panel icon sizes scaled to the panel height so nothing looks cramped or oversized.
-
-### Desktop behavior
-
-- Alt+Tab uses Cinnamon's `icons+thumbnails` switcher (best native thumbnail mode), restyled;
-  Snap Assist style edge tiling; no hot corners. Not the Windows 11 switcher.
-- `Super+Tab` opens Scale, Cinnamon's window overview — the closest native match to the Windows 11
-  Task View. The stock `Ctrl+Alt+Down` binding keeps working.
-- Short, subtle window animations at Windows-like speed.
-- Two workspaces instead of four, Expo shown as a grid.
-- `Super+I` for settings and `Ctrl+Shift+Esc` for the task manager, added without disturbing the
-  shortcuts you already have.
-
-### Nemo
-
-- Compact (Explorer details style) view by default, natural name sorting.
-- Double-click by default, single-click one config line away.
-- Double-clicking empty space goes up a folder, like Explorer.
-- Performance tuning: thumbnails and item counts for local files only, 64 MiB thumbnail ceiling.
-- Genuinely useful context menu entries enabled; "Open as root" deliberately left off.
-
-### Typography
-
-- Segoe UI when you legally have it, otherwise Noto Sans, the closest free metric neighbour.
-- Subpixel antialiasing with slight hinting, matching how Windows renders UI text.
+- **Fluent GTK + Cinnamon + WM** theme (light/dark, accent colours, optional rounded corners)
+- **Win11 icon theme** for apps, places, devices, and MIME types
+- **Mouse pointers** — Fluent by default; optional local conversion of `Windows\Cursors` via win2xcur
+- **Fonts** — Segoe UI only when copied from a Windows install you already own; otherwise Noto Sans
+- **48px bottom taskbar**, centered window list, Win11-style indicators
+- **Optional MenuEleven** start menu (Cinnamon Spices)
+- **Nemo** Explorer-oriented defaults and CSS polish
+- **Wallpapers** from a mounted Windows partition, curated download, or generated art
+- **Full backup + automatic rollback** on failure or Ctrl+C
+- **Idempotent** installer; **component restore** in the uninstaller
+- **No root required** for the core install (`sudo` only for optional APT packages you confirm)
 
 ## Requirements
 
-| | |
-|---|---|
-| OS | Linux Mint **22.3** (the installer refuses anything else) |
-| Desktop | **Cinnamon** only |
-| Tools | `bash`, `curl`, `unzip`, `rsync`, `python3`, `gsettings`, `dconf` — all preinstalled on Mint |
-| Optional | `sassc` for rounded corners and accent GTK builds, `python3-pil` for generated wallpapers |
-| Disk | ~500 MiB free in your home directory |
-| Network | Access to `github.com` for the first run only |
+| Item | Requirement |
+|------|-------------|
+| OS | Linux Mint **22.3** |
+| Desktop | **Cinnamon** (session must be running for live apply) |
+| Shell | Bash 4.4+ |
+| Tools | `curl`, `tar`, `unzip`, `rsync`, `python3`, `gsettings`, `dconf` |
+| Optional | `sassc` (theme tweaks), Pillow (wallpaper generation / icon resize), ImageMagick (win2xcur shadows) |
 
-Optional packages are offered during installation; declining just disables that one feature.
+## Supported / unsupported systems
 
-## Install
+| Supported | Unsupported |
+|-----------|-------------|
+| Linux Mint 22.3 Cinnamon | Other Mint versions (not tested) |
+| | Ubuntu, Debian, Fedora, Arch, … |
+| | MATE, Xfce, GNOME Shell, KDE Plasma, Wayland-only sessions as primary target |
+| | Servers / headless installs |
+
+The installer **aborts** when the detected OS/DE is not Mint 22.x Cinnamon.
+
+## Quick start
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/mint-win11.git
+git clone https://github.com/<OWNER>/mint-win11.git
 cd mint-win11
+chmod +x install.sh uninstall.sh
 ./install.sh
 ```
 
-Preview everything without touching your system:
+Dry-run (no changes):
 
 ```bash
-./install.sh --dry-run --debug
+./install.sh --dry-run --yes
 ```
 
-Common variations:
+## Installation
 
-```bash
-./install.sh --dark --accent purple      # dark Windows 11 with a purple accent
-./install.sh --panel-height 52           # taller taskbar
-./install.sh --no-center                 # keep the window list left aligned
-./install.sh --no-fonts --no-wallpaper   # theme only, leave fonts and background alone
-./install.sh --verify-only               # check an existing installation
-./install.sh --force                     # rebuild and re-apply everything
-```
+1. Close important work (Cinnamon may reload applets).
+2. Run `./install.sh` and confirm the summary.
+3. Optional APT packages (`sassc`, etc.) are offered only when needed.
+4. Log out/in only if a component asks you to; most changes apply live.
 
-Full flag list: `./install.sh --help`.
+Flags: `./install.sh --help`
 
 ## Configuration
 
-Every option lives in [`config/default.conf`](config/default.conf), fully commented. Never edit
-that file — create your own overrides instead:
+Defaults: [`config/default.conf`](config/default.conf)
+
+Overrides (git-ignored):
 
 ```bash
 cp config/user.conf.example config/user.conf
-$EDITOR config/user.conf
+# edit config/user.conf
 ./install.sh
 ```
 
-Precedence, lowest to highest:
+Useful keys:
 
-```
-config/default.conf  <  config/user.conf  <  environment  <  command line flags
-```
+| Key | Purpose |
+|-----|---------|
+| `COLOR_SCHEME` | `light` / `dark` |
+| `THEME_ACCENT` | Fluent accent name |
+| `PANEL_HEIGHT` / `CENTER_TASKBAR` | Taskbar geometry |
+| `USE_WINDOWS_CURSORS` | `auto` / `never` / `force` |
+| `WINDOWS_CURSORS_DIR` | Explicit path to `Windows/Cursors` |
+| `CURSOR_SIZE` | Pointer size (default `32`) |
+| `INSTALL_FONTS` | `auto` / `never` / `force` |
+| `WALLPAPER_SOURCE` | `auto` / `windows-partition` / `download` / `generate` / `none` |
+| `PINNED_APPS` | Comma-separated `.desktop` IDs |
 
-A selection of what you can change:
-
-| Key | Default | Notes |
-|-----|---------|-------|
-| `COLOR_SCHEME` | `light` | `light` or `dark` |
-| `THEME_ACCENT` | `default` | 9 accents, applied to both GTK and icons |
-| `ROUNDED_CORNERS` | `true` | Needs `sassc`; degrades gracefully without it |
-| `TRANSPARENCY` / `BLUR` | `true` / `false` | Panel and menu material |
-| `PANEL_HEIGHT` | `48` | 20–128 px |
-| `PANEL_POSITION` | `bottom` | `top`, `bottom`, `left`, `right` |
-| `CENTER_TASKBAR` | `true` | The signature Windows 11 layout |
-| `PINNED_APPS` | nemo, firefox, terminal | Missing apps are skipped automatically |
-| `CLOCK_STACKED` | `true` | Two-line tray clock: time above a short date |
-| `NEMO_SINGLE_CLICK` | `false` | Windows uses double click |
-| `NEMO_HIDE_MENUBAR` | `true` | Explorer-style chrome; Alt shows the menubar |
-| `INSTALL_FONTS` | `auto` | `auto`, `never`, `force` — never downloads Segoe UI |
-| `WALLPAPER_SOURCE` | `auto` | Windows partition → download → generate |
-| `MAX_BACKUPS` | `10` | Older snapshots are pruned automatically |
-
-The config parser only accepts `KEY=value` lines and never evaluates shell code, so a malformed
-config file cannot execute anything.
-
-## Uninstall and partial restore
+## Updating
 
 ```bash
-./uninstall.sh                      # restore your pre-installation desktop, remove our files
-./uninstall.sh --list-backups       # show every snapshot with its timestamp
-./uninstall.sh --backup 20260725-231500
-./uninstall.sh --component nemo     # restore only Nemo settings
-./uninstall.sh --keep-files         # revert settings but keep the themes on disk
-./uninstall.sh --purge              # also delete backups, logs and the cache
+git pull
+./install.sh
 ```
 
-Restorable components: `interface`, `wm`, `panel`, `effects`, `background`, `nemo`, `keybindings`.
+The installer is idempotent. Settings you changed in Cinnamon after install are not
+force-overwritten unless you use `--force` (see `--help`).
 
-The uninstaller deletes only paths recorded in its own manifest, and every deletion additionally
-passes an allow-list check (`path_is_managed`). A theme you installed yourself, or anything under
-`/usr`, cannot be removed by it even if something goes wrong.
-
-## How safety works
-
-**Backups.** Before the first change, a timestamped snapshot is written to
-`~/.local/share/mint-win11/backups/<timestamp>/`:
-
-```
-components/interface.keys      every gsettings key, with its exact GVariant value
-components/wm.keys             window manager and muffin
-components/panel.keys          panel geometry, zones, applet list, favorites
-components/effects.keys        animations, Alt+Tab, hot corners, workspaces
-components/background.keys     wallpaper and colors
-components/nemo.keys           all Nemo preferences
-components/keybindings.keys    shortcuts we may add to
-dconf/*.dump                   full dconf dumps as a second safety net
-files/themes, files/icons      your current themes, copied verbatim
-files/spices/                  applet settings JSON, plus an inventory
-files/wallpaper/               your current wallpaper file
-```
-
-**The pre-installation snapshot is pinned.** Every run takes a snapshot, but the *first* one — the
-only copy of the desktop you had before any of this existed — is pinned and never overwritten or
-pruned. Without it, running the installer twice and then uninstalling would faithfully restore the
-Windows 11 look rather than your own desktop. `./uninstall.sh` defaults to the pinned snapshot and
-marks it in `--list-backups`; `--backup <timestamp>` still selects any other. The pin is released
-once you fully uninstall, so a later install starts a fresh one.
-
-**Transactions.** Each stage registers an undo action. On failure or Ctrl+C the stack unwinds in
-reverse and the snapshot taken by *that run* is replayed — a rollback undoes the run, not your whole
-installation — then the script exits non-zero.
-
-**Manifest.** Every file created is appended to `~/.local/share/mint-win11/state/manifest.list`.
-That list, filtered through the allow-list, is what the uninstaller acts on.
-
-**Live application.** All changes go through `gsettings` and Cinnamon's own DBus settings API, so
-they apply immediately. The session is never restarted, and a bad value can never prevent Cinnamon
-from starting.
-
-## Architecture
-
-```
-mint-win11/
-├── install.sh              orchestration, CLI, staged installation
-├── uninstall.sh            restore, component restore, removal
-├── config/
-│   ├── default.conf        every option, documented
-│   └── user.conf.example   your overrides template
-├── lib/
-│   ├── ui.sh               colors, banner, progress bars, spinner, prompts
-│   ├── logging.sh          structured logging to file and terminal
-│   ├── common.sh           paths, config parsing/validation, gsettings, manifest
-│   ├── detect.sh           OS/DE gate, Cinnamon liveness
-│   ├── deps.sh             required and optional tooling, apt handling
-│   ├── download.sh         URL verification, retries, atomic downloads, cache
-│   ├── backup.sh           component backup and restore engine
-│   ├── rollback.sh         transaction stack, ERR/INT/TERM traps
-│   ├── theme.sh            Fluent GTK / Cinnamon / window borders
-│   ├── icons.sh            Win11-icon-theme and the start glyph
-│   ├── cursor.sh           Fluent cursors
-│   ├── fonts.sh            Segoe UI import policy and typography
-│   ├── wallpaper.sh        three-tier wallpaper sourcing
-│   ├── wallpaper_gen.py    original Fluent gradient generator
-│   ├── cinnamon.sh         effects, workspaces, shortcuts
-│   ├── panel.sh            taskbar geometry, zones, applet settings
-│   ├── nemo.sh             file manager defaults
-│   └── verify.sh           preflight and postflight assertions
-├── assets/icons/           start button artwork
-├── tests/run-tests.sh      static analysis and unit tests
-├── logs/latest             symlink to the runtime log directory
-└── backup/latest           symlink to the runtime backup directory
-```
-
-Runtime data never lives in the git tree. Logs, backups, state and cache go to
-`~/.local/share/mint-win11` and `~/.cache/mint-win11`; `logs/latest` and `backup/latest` are
-convenience symlinks created during installation.
-
-## Testing
+## Rollback / uninstall
 
 ```bash
-./tests/run-tests.sh
+./uninstall.sh                  # restore pre-install snapshot
+./uninstall.sh --list-backups
+./uninstall.sh --component nemo # restore one area only
+./uninstall.sh --keep-files     # settings only; keep downloaded themes
+./uninstall.sh --purge          # also delete backups, logs, cache
 ```
 
-Covers `bash -n` on every script, ShellCheck (`-x`, following sourced files), theme-name
-computation against upstream's naming rules, config parsing including a shell-injection attempt,
-the panel layout algorithm including idempotency, the path-safety allow-list, repository
-completeness and the CLI surface.
-
-Manual verification performed on Linux Mint 22.3 Cinnamon 6.6.4 / Nemo 6.6.3: install, re-install
-(idempotency), `--dry-run`, uninstall, restore verification, and confirmation that Cinnamon and
-Nemo keep working throughout.
+Backups live in `~/.local/share/mint-win11/backups/` (never inside the git tree).
 
 ## Troubleshooting
 
-**The panel or menu still looks like the old theme.**
-Reload Cinnamon: `Alt+F2`, type `r`, press Enter. This never closes your windows.
+| Symptom | What to try |
+|---------|-------------|
+| Still looks like Mint | Confirm Cinnamon session; run `./install.sh` again; Alt+F2 → `r` → Enter |
+| Pointer looks like Bibata | Ensure install finished; check `~/.icons/default` inherits Fluent / Win11-cursors |
+| Want exact Windows pointers | Mount a Windows volume with `\Windows\Cursors`, set `USE_WINDOWS_CURSORS=force` |
+| MenuEleven missing | Needs network once; falls back to stock Mint menu |
+| Theme build failed | Install `sassc` or disable rounded/solid tweaks in config |
+| Partial desktop after crash | Re-run `./uninstall.sh` — rollback should already have run |
 
-**Rounded corners were skipped.**
-`sassc` was missing and you declined the install. Run `sudo apt install sassc` then
-`./install.sh --force`.
+Logs: `~/.local/share/mint-win11/logs/`
 
-**Some apps ignore the theme.**
-Flatpak and Snap apps have their own runtimes. For Flatpak:
-`flatpak override --user --filesystem=~/.themes` then set `GTK_THEME` for the app.
+## Known limitations
 
-**Wallpapers were not downloaded.**
-Check the log at `logs/latest/latest.log`. Without network access the installer generates its own
-Fluent gradients, which needs `python3-pil`.
+Cinnamon is not Windows. Honest gaps:
 
-**I want my old desktop back right now.**
-`./uninstall.sh` — or restore a single piece, e.g. `./uninstall.sh --component panel`.
+- No mica / acrylic blur, no real Win11 Start, no Explorer shell
+- Window corner rounding is theme CSS, not a compositor API
+- Exact Microsoft cursors/fonts are **never downloaded**; import only from Windows you own
+- Alt+Tab / Task View are the closest *native* Cinnamon modes, restyled
+- Some apps hard-code icons or cursors
 
-**Something went wrong mid-install.**
-It already rolled back. The log file printed at the end has the full story, including every
-command that ran.
+Details: [`docs/FINAL-POLISH.md`](docs/FINAL-POLISH.md), [`docs/CURSORS.md`](docs/CURSORS.md).
 
 ## FAQ
 
-**Does this replace Cinnamon or install a different shell?**
-No. It changes themes and settings that Cinnamon already supports.
+**Does this need root?**  
+No for the pack itself. Optional `sudo apt install …` is prompted and skippable.
 
-**Will it touch system files?**
-No. Everything goes into your home directory. `sudo` is only used if you accept the optional
-package prompt.
+**Will it break my desktop?**  
+Failed runs trigger automatic rollback. Keep the pre-install backup until you are happy.
 
-**Can I run it on Mint 22.2, Ubuntu, or Cinnamon on another distro?**
-It will refuse. Supporting only one tested configuration is what makes the safety guarantees real.
+**Can I use it on Ubuntu Cinnamon?**  
+Not supported. Detection requires Linux Mint.
 
-**Does it slow the desktop down?**
-No. There is no resident component. After installation the pack consumes zero CPU and zero memory.
+**Are Microsoft assets redistributed?**  
+No. Segoe and Windows cursors are copied only from a local Windows install. Wallpaper downloads use third-party curated URLs with verification — prefer a local Windows partition when possible.
 
-**Is Segoe UI included?**
-No, and it never will be. It is copied only from a Windows installation mounted on your machine,
-which you already hold a licence for.
+**Is MenuEleven required?**  
+No. Without it you get the stock Mint menu with the pack’s start icon.
 
-**Can I safely run it again after a Mint update?**
-Yes. It is idempotent and re-verifies everything.
+## Roadmap
 
-## Credits and licensing
+- Broader Mint 22.x validation
+- Optional HiDPI profile presets
+- Community translations for installer strings
+- Packaging (optional) for Mint repositories — not required for v1.0
 
-This project is a packaging, automation and safety layer around outstanding upstream work:
+## Project layout
 
-- [Fluent GTK theme](https://github.com/vinceliuice/Fluent-gtk-theme) — vinceliuice, GPL-3.0
-- [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme) — yeyushengfan258, GPL-3.0
-- [Fluent icon theme and cursors](https://github.com/vinceliuice/Fluent-icon-theme) — vinceliuice, GPL-3.0 (cursors)
-- [windows-ui-assets](https://github.com/bartekl1/windows-ui-assets) — wallpaper mirror
+```
+install.sh / uninstall.sh
+config/          defaults + user.conf.example
+lib/             Bash modules + wallpaper helper
+assets/          shipped icons, CSS, screenshot archive
+screenshots/     README gallery
+docs/            deep-dive notes
+tests/           ShellCheck + unit checks
+.github/         issue/PR templates + lint workflow
+```
 
-`mint-win11` itself is licensed under [GPL-3.0-or-later](LICENSE).
+## Credits
 
-**Trademarks.** Windows, Windows 11 and Segoe UI are trademarks of Microsoft Corporation. This
-project is not affiliated with, endorsed by, or sponsored by Microsoft. Wallpapers sourced from
-Microsoft remain their copyright and are used only on machines whose owners already have them.
-No proprietary font is ever downloaded.
+| Project | Role | License |
+|---------|------|---------|
+| [Fluent GTK theme](https://github.com/vinceliuice/Fluent-gtk-theme) | GTK/Cinnamon/WM | GPL-3.0 |
+| [Fluent icon theme](https://github.com/vinceliuice/Fluent-icon-theme) | Cursors | GPL-3.0 |
+| [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme) | Application icons | GPL-3.0 |
+| [MenuEleven](https://cinnamon-spices.linuxmint.com/applets/view/393) | Optional start menu | As published on Cinnamon Spices |
+| [win2xcur](https://github.com/quantum5/win2xcur) | Optional Windows cursor conversion | GPL-3.0 |
+| mint-win11 contributors | Installer, CSS, start glyph | GPL-3.0-or-later |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to get involved and [SECURITY.md](SECURITY.md) for the
-security policy.
+## License
+
+[GPL-3.0-or-later](LICENSE) for original mint-win11 code and assets.
+
+Upstream themes keep their own licenses. **Do not redistribute** Microsoft fonts or cursors.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## Disclaimer
+
+This project is **not** affiliated with Microsoft Corporation or the Linux Mint team.
+“Windows” and “Windows 11” are trademarks of Microsoft Corporation. The pack only
+approximates a visual style using free/open themes and optional assets from a Windows
+installation you already own.

@@ -1,86 +1,73 @@
 # Contributing to mint-win11
 
-Thanks for wanting to help. This project has one job: make Linux Mint 22.3 Cinnamon look like
-Windows 11 **without ever putting a user's desktop at risk**. Every contribution is judged against
-that second half first.
+Thanks for helping. This pack targets **Linux Mint 22.3 Cinnamon only**. Keep
+changes focused, reversible, and honest about Windows 11 fidelity.
 
-## Ground rules
+## Code of conduct
 
-1. **Nothing outside `$HOME`.** No writes to `/usr`, no package replacement, no system services.
-2. **Everything reversible.** If your change writes a setting, add its key to the right component
-   in `lib/backup.sh`. If it creates a file, record it with `manifest_add`.
-3. **Idempotent.** Running the installer twice must be a no-op the second time.
-4. **No daemons, no polling, no cron.** The pack must cost nothing when it is not running.
-5. **Verify, do not guess.** Check the schema exists (`gsettings list-keys`), check the enum range
-   (`gsettings range`), check the upstream installer's actual arguments. Guessed keys are the main
-   source of bugs in projects like this one.
-6. **Mint 22.3 Cinnamon only.** Portability requests will be declined; a single tested target is
-   what makes the safety guarantees credible.
+Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Development setup
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/mint-win11.git
+git clone https://github.com/<OWNER>/mint-win11.git
 cd mint-win11
-sudo apt install shellcheck        # for the quality gate
 ./tests/run-tests.sh
-./install.sh --dry-run --debug
+./install.sh --dry-run --yes
 ```
 
-Work on a VM or a spare account when testing real installs. `./uninstall.sh` restores your
-settings, but a VM snapshot is faster to iterate with.
+Do not commit `config/user.conf`, `.cache/`, `logs/latest`, or `backup/latest`.
 
-## Code style
+## Coding standards
 
-- `#!/usr/bin/env bash` and `set -Eeuo pipefail` in every entry point.
-- ShellCheck clean with `-x`. No new `disable=` directives without a comment explaining why.
-- Quote every expansion: `"${variable}"`, not `$variable`.
-- `local` for every function variable.
-- Function names are `module_action`, e.g. `panel_apply_geometry`.
-- A comment block above each function: what it does, what its arguments are, what it prints.
-- Comments explain *why*, never *what the next line does*.
-- Modules start with a `[[ -n "${MW_LIB_X:-}" ]] && return 0` source guard.
-- No feature may abort the installer for a non-essential failure. Warn and continue.
+- Bash with `set -Eeuo pipefail` in entry scripts
+- ShellCheck-clean (`./tests/run-tests.sh` runs it)
+- Prefer small functions with a `# name — …` header comment
+- User-facing strings via `lib/ui.sh` / `lib/logging.sh`
+- Never download Microsoft fonts or cursors
+- Never add application-specific hacks for a single third-party app
+- Paths must use `${HOME}` / XDG — no hardcoded usernames or machine mounts
 
-## Adding a setting
+## Commit conventions
 
-1. Add the key to the correct array in `lib/backup.sh` so it is snapshotted.
-2. Apply it with `gset`, which validates the schema and honours `--dry-run` for you.
-3. Add an assertion to `lib/verify.sh` if the setting is user visible.
-4. Document the option in `config/default.conf` with a comment.
-5. Add a unit test to `tests/run-tests.sh` if there is any logic involved.
+Use concise, imperative subjects:
 
-## Adding a configuration option
+```
+feat: …
+fix: …
+docs: …
+refactor: …
+chore: …
+test: …
+```
 
-1. Define it in `config/default.conf` with a comment and a sensible default.
-2. Validate it in `config_validate` (`lib/common.sh`) — enums and integers both have helpers.
-3. Add a CLI flag in `install.sh` if it is something people will want to try quickly.
-4. Mention it in the README options table.
+Keep commits focused. Do not bundle unrelated refactors with features.
+
+## Branch naming
+
+```
+feature/<short-topic>
+fix/<short-topic>
+docs/<short-topic>
+release/vX.Y.Z
+```
 
 ## Pull requests
 
-Before opening one:
+1. Fork and branch from `main` (or the current release branch).
+2. Run `./tests/run-tests.sh` and a dry-run install.
+3. Update `CHANGELOG.md` under `[Unreleased]` when behaviour changes.
+4. Fill in the PR template.
+5. Keep diffs reviewable; screenshots welcome for UI changes.
 
-```bash
-./tests/run-tests.sh          # must pass, including shellcheck
-./install.sh --dry-run        # must complete cleanly
-./install.sh                  # on a VM
-./install.sh                  # again — must report no changes
-./uninstall.sh                # must restore and verify
-```
+## Issue reporting
 
-In the PR description, state what you verified and on which Cinnamon version. Include a screenshot
-for anything visual.
+Use the bug / feature templates under `.github/ISSUE_TEMPLATE/`.
 
-## Reporting bugs
+Include Mint version (`/etc/linuxmint/info`), Cinnamon version, and a log from
+`~/.local/share/mint-win11/logs/` when relevant.
 
-Include:
+## License
 
-- Linux Mint and Cinnamon versions (`cinnamon --version`)
-- The command you ran
-- The log file from `logs/latest/` (it contains no personal data beyond paths)
-- What you expected and what happened instead
-
-## Licence
-
-Contributions are accepted under [GPL-3.0-or-later](LICENSE), the same licence as the project.
+By contributing you agree your changes are licensed under **GPL-3.0-or-later**,
+consistent with this repository.

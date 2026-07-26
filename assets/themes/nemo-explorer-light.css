@@ -118,7 +118,7 @@
   padding: 10px 0 8px 0;
   background-color: #f3f3f3;
   border-right: 1px solid #E5E5E5;
-  min-width: 200px;
+  /* No min-width: Nemo persists paned width in gsettings; CSS must not fight it. */
 }
 
 /* 36px rows, 8px side inset — leaves room for full labels at ~248px width */
@@ -135,7 +135,6 @@
 .nemo-window .sidebar image,
 .nemo-window NemoPlacesSidebar image {
   margin-right: 10px;
-  -gtk-icon-size: 16px;
 }
 
 .nemo-window .sidebar label,
