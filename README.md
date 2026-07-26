@@ -118,7 +118,7 @@ All images are real **1920×1080** captures. Full gallery: [`docs/screenshots/`]
 ## Quick start
 
 ```bash
-git clone https://github.com/<OWNER>/mint-win11.git
+git clone https://github.com/YasasPasinduFernando/mint-win11.git
 cd mint-win11
 chmod +x install.sh uninstall.sh
 ./install.sh

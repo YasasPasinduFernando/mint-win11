@@ -9,7 +9,7 @@ Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 ## Development setup
 
 ```bash
-git clone https://github.com/<OWNER>/mint-win11.git
+git clone https://github.com/YasasPasinduFernando/mint-win11.git
 cd mint-win11
 ./tests/run-tests.sh
 ./install.sh --dry-run --yes

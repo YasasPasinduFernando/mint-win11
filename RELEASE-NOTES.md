@@ -15,7 +15,7 @@
 ## Install
 
 ```bash
-git clone https://github.com/<OWNER>/mint-win11.git
+git clone https://github.com/YasasPasinduFernando/mint-win11.git
 cd mint-win11
 ./install.sh
 ```

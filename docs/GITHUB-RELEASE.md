@@ -1,6 +1,6 @@
 # GitHub release package (v1.0.0)
 
-Copy-paste helpers for the first public release. Replace `<OWNER>` with your GitHub user or organisation.
+Copy-paste helpers for the first public release. Replace `YasasPasinduFernando` with your GitHub user or organisation.
 
 ## Repository description (≤350 characters)
 

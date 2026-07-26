@@ -51,5 +51,5 @@ First public release.
 - No Microsoft fonts or cursors are downloaded or redistributed
 - Downloads limited to hardcoded upstream GitHub project URLs with verification
 
-[Unreleased]: https://github.com/<OWNER>/mint-win11/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/<OWNER>/mint-win11/releases/tag/v1.0.0
+[Unreleased]: https://github.com/YasasPasinduFernando/mint-win11/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/YasasPasinduFernando/mint-win11/releases/tag/v1.0.0
