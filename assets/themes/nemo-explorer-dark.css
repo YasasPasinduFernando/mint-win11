@@ -1,0 +1,187 @@
+/* mint-win11 gtk3 overrides -- BEGIN */
+/*
+ * Windows 11 File Explorer metrics for Nemo (GTK3), dark scheme.
+ * Same pixel targets as the light sheet; dark palette.
+ */
+
+.nemo-window .view:selected,
+.nemo-window .view:selected:focus,
+.nemo-window iconview:selected,
+.nemo-window iconview:selected:focus,
+.nemo-window treeview:selected,
+.nemo-window treeview:selected:focus,
+.nemo-window .sidebar :selected,
+.nemo-window .sidebar :selected:focus,
+.nemo-window NemoPlacesSidebar :selected,
+.nemo-window NemoPlacesSidebar :selected:focus {
+  background-color: rgba(76, 194, 255, 0.28);
+  color: #ffffff;
+}
+
+.nemo-window .view:selected:backdrop,
+.nemo-window iconview:selected:backdrop,
+.nemo-window treeview:selected:backdrop,
+.nemo-window .sidebar :selected:backdrop,
+.nemo-window NemoPlacesSidebar :selected:backdrop {
+  background-color: rgba(76, 194, 255, 0.16);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.nemo-window .view:hover,
+.nemo-window iconview:hover,
+.nemo-window treeview:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.nemo-window .sidebar row:hover,
+.nemo-window NemoPlacesSidebar row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nemo-window headerbar {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: none;
+  box-shadow: none;
+  background-color: #202020;
+}
+
+.nemo-window toolbar,
+.nemo-window .toolbar {
+  padding: 6px 12px;
+  margin: 0;
+  min-height: 40px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #202020;
+  box-shadow: none;
+}
+
+.nemo-window toolbar button,
+.nemo-window .toolbar button,
+.nemo-window headerbar button {
+  padding: 6px 10px;
+  margin: 0 2px;
+  border-radius: 4px;
+  min-height: 32px;
+  min-width: 32px;
+}
+
+.nemo-window toolbar button:hover,
+.nemo-window .toolbar button:hover,
+.nemo-window headerbar button:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.nemo-window .path-bar button,
+.nemo-window .nemo-pathbar button,
+.nemo-window NemoPathBar button,
+.nemo-window .path-bar-box button {
+  padding: 4px 12px;
+  margin: 0 2px;
+  border-radius: 4px;
+  min-height: 28px;
+}
+
+.nemo-window .path-bar button:hover,
+.nemo-window .nemo-pathbar button:hover,
+.nemo-window NemoPathBar button:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.nemo-window .path-bar button:checked,
+.nemo-window .nemo-pathbar button:checked,
+.nemo-window NemoPathBar button:checked {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nemo-window .sidebar,
+.nemo-window NemoPlacesSidebar,
+.nemo-window .nemo-places-sidebar {
+  padding: 10px 0 8px 0;
+  background-color: #1c1c1c;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 200px;
+}
+
+.nemo-window .sidebar row,
+.nemo-window .sidebar .cell,
+.nemo-window NemoPlacesSidebar row {
+  padding: 6px 10px;
+  margin: 1px 8px;
+  border-radius: 4px;
+  min-height: 36px;
+}
+
+.nemo-window .sidebar .sidebar-icon,
+.nemo-window .sidebar image,
+.nemo-window NemoPlacesSidebar image {
+  margin-right: 10px;
+  -gtk-icon-size: 16px;
+}
+
+.nemo-window treeview.view header button,
+.nemo-window .list-view treeview header button,
+.nemo-window .compact-view treeview header button {
+  padding: 8px 12px;
+  min-height: 32px;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background-color: #202020;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  box-shadow: none;
+}
+
+.nemo-window treeview.view header button:hover,
+.nemo-window .list-view treeview header button:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.nemo-window treeview.view header button:last-child,
+.nemo-window .list-view treeview header button:last-child {
+  border-right: none;
+}
+
+.nemo-window statusbar,
+.nemo-window .statusbar {
+  padding: 4px 14px;
+  min-height: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #202020;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92em;
+}
+
+.nemo-window .icon-view,
+.nemo-window iconview {
+  -NemoIconContainer-horizontal-adjust: 14;
+  -NemoIconContainer-vertical-adjust: 14;
+  -GtkIconView-item-padding: 10;
+}
+
+.nemo-window notebook > stack > * {
+  padding: 0;
+}
+
+.nemo-window paned > separator,
+.nemo-window .sidebar + separator {
+  background-color: rgba(255, 255, 255, 0.08);
+  min-width: 1px;
+  min-height: 1px;
+}
+
+.nemo-window menu,
+.nemo-window .menu,
+.nemo-window popover,
+.nemo-window .popover {
+  border-radius: 8px;
+}
+
+.nemo-window messagedialog,
+.nemo-window .dialog-vbox {
+  border-radius: 8px;
+}
+/* mint-win11 gtk3 overrides -- END */

@@ -27,3 +27,9 @@
 #INSTALL_FONTS=never
 #APPLY_FONTS=false
 #WALLPAPER_SOURCE=none
+
+# Apply a monospace face to GNOME Terminal (not covered by settings backup)
+#APPLY_TERMINAL_FONT=true
+
+# Always keep Fluent cursors even if a Windows partition is mounted
+#USE_WINDOWS_CURSORS=never

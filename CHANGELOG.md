@@ -5,6 +5,51 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] — 2026-07-26
+
+**Windows 11 Transformation Pack — stable release.**
+
+Visual polish on top of the 2.x line. Installer architecture, backup, rollback
+and the test suite are unchanged from the last development builds.
+
+### Polished
+- **Nemo / This PC** — Win11 Explorer pixel metrics: soft `#CCE8FF` selection
+  (not inverted solid blue), 248px nav pane, 36px sidebar rows, 40px toolbar,
+  32px list headers, `#E5E5E5` separators, 8px menu/popover radius.
+- **Taskbar** — clock pad/centering, denser tray spacing, combo-menu 8px radius.
+- **Fonts / cursors** — Segoe UI (+ Variable) and win2xcur Windows cursors when a
+  Windows partition is mounted; Noto Sans + Fluent cursors otherwise. Never
+  downloads Microsoft assets.
+
+### Known Cinnamon limitations
+See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+
+## [2.6.0] — 2026-07-26
+
+Final visual fidelity pass before the stable line. No installer architecture,
+backup, rollback or test changes.
+
+### Changed
+- **Typography.** Imports Segoe UI Variable and Segoe Fluent Icons when present
+  on a mounted Windows `Fonts` directory (never downloaded). Applies the UI face
+  to Cinnamon + GNOME interface/document fonts and titlebars. Optional terminal
+  monospace via `APPLY_TERMINAL_FONT` (off by default).
+- **This PC / Nemo.** GTK3 Explorer-like chrome (toolbar, path bar, sidebar,
+  selection, status bar spacing) via `~/.config/gtk-3.0/gtk.css` sentinel.
+- **Taskbar.** Tighter launcher gaps (6px), 120ms hover, tray/clock padding,
+  Start glyph 22px at 48px panel, pressed/checked plates.
+- **Corners.** Shell dialogs/notifications/OSD forced to 8px; window CSD still
+  from Fluent-round (Muffin has no radius setting).
+- **Cursors.** Optional `USE_WINDOWS_CURSORS=auto` converts mounted
+  `Windows/Cursors` with win2xcur into `Win11-cursors`; Fluent remains fallback.
+
+### Honest limitations
+- No mica/acrylic blur on the panel (Cinnamon/St).
+- No Muffin corner-radius API — themed CSD ≈ 8px, not pixel-identical to Win11.
+- This machine may have no Windows system partition; Segoe/Windows cursors then
+  stay on Noto Sans + Fluent cursors.
+- Nemo remains Nemo — visual familiarity only, not Explorer behaviour.
+
 ## [2.5.0] — 2026-07-26
 
 ### Changed
@@ -279,6 +324,8 @@ A full rewrite around a component-based backup engine and a transactional instal
 Initial release: Fluent theme, icons and cursors, wallpapers, Cinnamon and Nemo tweaks, a
 timestamped backup, logging and an uninstaller.
 
+[1.0.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v1.0.0
+[2.6.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.6.0
 [2.5.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.5.0
 [2.4.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.4.0
 [2.3.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.3.0

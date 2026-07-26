@@ -17,6 +17,11 @@ nemo_apply() {
   nemo_apply_behavior
   nemo_apply_context_menus
   is_true "${NEMO_PERFORMANCE_TUNING}" && nemo_apply_performance
+  # GTK3 Explorer-like chrome (toolbar / sidebar / selection) lives in the
+  # theme module so light/dark tracks the Fluent scheme.
+  if declare -F theme_style_gtk3_nemo >/dev/null 2>&1; then
+    theme_style_gtk3_nemo "$(theme_name 2>/dev/null || theme_variant_name)"
+  fi
   log_success "Nemo configured"
 }
 
@@ -82,6 +87,12 @@ nemo_apply_behavior() {
   fi
   gset org.nemo.window-state start-with-sidebar true
   gset org.nemo.window-state start-with-status-bar true
+  # Win11 Explorer nav pane is ~248px at 100% scale — stops "My Compu…" truncation.
+  gset org.nemo.window-state sidebar-width 248
+  gset org.nemo.window-state side-pane-view "places"
+  gset org.nemo.window-state my-computer-expanded true
+  gset org.nemo.window-state devices-expanded true
+  gset org.nemo.window-state network-expanded true
 }
 
 # -----------------------------------------------------------------------------

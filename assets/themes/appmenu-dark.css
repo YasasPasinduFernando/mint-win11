@@ -206,17 +206,24 @@
 /* Opaque taskbar. Windows 11 uses blurred mica; Cinnamon cannot blur the
    wallpaper behind the panel, so any alpha just washes icons with the
    wallpaper colour. Solid #202020 is the closest stable match. */
-.panel-bottom {
+.panel-bottom,
+.panel-top {
   box-shadow: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
   background-color: #202020;
 }
 
+.panel-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 /* GWL reads this spacing from the applet actor and applies it as each
-   button's margin-right. Windows 11's ~44px buttons sit with a few px gap;
-   8px is the closest stable St value that still reads airy. */
+   button's margin-right. 6px matches Win11 denser launcher gaps. */
 .grouped-window-list-box {
-  spacing: 8px;
+  spacing: 6px;
 }
 
 /* Windows 11 taskbar buttons are 44px wide around a 24px icon. The GWL
@@ -225,11 +232,11 @@
 .grouped-window-list-item-box {
   min-width: 44px;
   border-radius: 4px;
-  transition-duration: 150ms;
+  transition-duration: 120ms;
 }
 
 .grouped-window-list-item-box:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
 }
 
 /* Windows 11 state indicators as positioned pill images. St paints neither
@@ -245,39 +252,54 @@
 }
 
 .grouped-window-list-item-box:active:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
 }
 
 /* Focused window: wider accent pill plus the subtle plate Win11 shows. */
 .grouped-window-list-item-box:focus {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
   background-image: url("assets/mw-pill-focus.svg");
   background-position: 14px 41px;
   background-repeat: no-repeat;
 }
 
 .grouped-window-list-item-box:focus:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.11);
+}
+
+.grouped-window-list-item-box:focus:active {
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .panel-launcher {
   border-radius: 4px;
-  margin: 3px 1px;
-  transition-duration: 150ms;
+  margin: 4px 2px;
+  padding: 0 2px;
+  transition-duration: 120ms;
 }
 
 .panel-launcher:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.panel-launcher:active,
+.panel-launcher:checked {
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .applet-box {
   border-radius: 4px;
-  margin: 3px 1px;
-  transition-duration: 150ms;
+  margin: 4px 2px;
+  padding: 0 4px;
+  transition-duration: 120ms;
 }
 
 .applet-box:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.applet-box:active {
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .applet-box:checked,
@@ -291,6 +313,21 @@
 .applet-icon,
 .applet-label {
   color: #ffffff;
+}
+
+.applet-box .applet-label {
+  padding: 1px 8px 0 8px;
+  text-align: center;
+}
+
+.panel-status-button,
+.system-status-icon {
+  padding: 0 4px;
+  margin: 0 1px;
+}
+
+.popup-combo-menu {
+  border-radius: 8px;
 }
 
 /* Win11 tooltips: small rounded card */
@@ -341,5 +378,31 @@
 .switcher-list .thumbnail-box {
   padding: 4px;
   spacing: 6px;
+}
+
+/* Shell chrome corners → Win11 ~8px (Muffin has no radius key). */
+.modal-dialog,
+.run-dialog,
+.prompt-dialog,
+.osd-window,
+.info-osd,
+.workspace-osd {
+  border-radius: 8px;
+}
+
+.modal-dialog-button-box .modal-dialog-button {
+  border-radius: 4px;
+  padding: 6px 14px;
+  min-height: 28px;
+}
+
+.notification-banner,
+.notification {
+  border-radius: 8px;
+}
+
+#notification,
+#notification-container {
+  border-radius: 8px;
 }
 /* mint-win11 appmenu overrides -- END */

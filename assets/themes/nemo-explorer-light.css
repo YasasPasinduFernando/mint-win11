@@ -1,0 +1,233 @@
+/* mint-win11 gtk3 overrides -- BEGIN */
+/*
+ * Windows 11 File Explorer metrics for Nemo (GTK3) at ~100% scale.
+ *
+ * Reference (Win11 Explorer, 100% DPI):
+ *   nav pane width        ~248px
+ *   nav row height        ~36px
+ *   nav row inset         8px side, 4px radius
+ *   selection (sidebar)   soft blue #CCE8FF, dark text (not inverted)
+ *   toolbar / command     ~40px tall, 8px side pad
+ *   breadcrumb chip       ~32px tall, 4px radius
+ *   list header           ~32px tall, 12px cell pad
+ *   pane separator        1px #E5E5E5
+ *   status bar            ~24px
+ *
+ * Visual familiarity only — not Explorer features.
+ */
+
+/* ---- Selection (Win11 soft accent, not solid inverted) ---- */
+.nemo-window .view:selected,
+.nemo-window .view:selected:focus,
+.nemo-window iconview:selected,
+.nemo-window iconview:selected:focus,
+.nemo-window treeview:selected,
+.nemo-window treeview:selected:focus,
+.nemo-window .sidebar :selected,
+.nemo-window .sidebar :selected:focus,
+.nemo-window NemoPlacesSidebar :selected,
+.nemo-window NemoPlacesSidebar :selected:focus {
+  background-color: #CCE8FF;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.nemo-window .view:selected:backdrop,
+.nemo-window iconview:selected:backdrop,
+.nemo-window treeview:selected:backdrop,
+.nemo-window .sidebar :selected:backdrop,
+.nemo-window NemoPlacesSidebar :selected:backdrop {
+  background-color: #E5F3FF;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+/* Soft hover wash */
+.nemo-window .view:hover,
+.nemo-window iconview:hover,
+.nemo-window treeview:hover {
+  background-color: rgba(0, 0, 0, 0.035);
+}
+
+.nemo-window .sidebar row:hover,
+.nemo-window NemoPlacesSidebar row:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* ---- Headerbar / toolbar (~40px command bar) ---- */
+.nemo-window headerbar {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: none;
+  box-shadow: none;
+  background-color: #ffffff;
+}
+
+.nemo-window toolbar,
+.nemo-window .toolbar {
+  padding: 6px 12px;
+  margin: 0;
+  min-height: 40px;
+  border: none;
+  border-bottom: 1px solid #E5E5E5;
+  background-color: #ffffff;
+  box-shadow: none;
+}
+
+.nemo-window toolbar button,
+.nemo-window .toolbar button,
+.nemo-window headerbar button {
+  padding: 6px 10px;
+  margin: 0 2px;
+  border-radius: 4px;
+  min-height: 32px;
+  min-width: 32px;
+}
+
+.nemo-window toolbar button:hover,
+.nemo-window .toolbar button:hover,
+.nemo-window headerbar button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ---- Breadcrumbs (~32px chips) ---- */
+.nemo-window .path-bar button,
+.nemo-window .nemo-pathbar button,
+.nemo-window NemoPathBar button,
+.nemo-window .path-bar-box button {
+  padding: 4px 12px;
+  margin: 0 2px;
+  border-radius: 4px;
+  min-height: 28px;
+}
+
+.nemo-window .path-bar button:hover,
+.nemo-window .nemo-pathbar button:hover,
+.nemo-window NemoPathBar button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.nemo-window .path-bar button:checked,
+.nemo-window .nemo-pathbar button:checked,
+.nemo-window NemoPathBar button:checked {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+/* ---- Sidebar / navigation pane ---- */
+.nemo-window .sidebar,
+.nemo-window NemoPlacesSidebar,
+.nemo-window .nemo-places-sidebar {
+  padding: 10px 0 8px 0;
+  background-color: #f3f3f3;
+  border-right: 1px solid #E5E5E5;
+  min-width: 200px;
+}
+
+/* 36px rows, 8px side inset — leaves room for full labels at ~248px width */
+.nemo-window .sidebar row,
+.nemo-window .sidebar .cell,
+.nemo-window NemoPlacesSidebar row {
+  padding: 6px 10px;
+  margin: 1px 8px;
+  border-radius: 4px;
+  min-height: 36px;
+}
+
+.nemo-window .sidebar .sidebar-icon,
+.nemo-window .sidebar image,
+.nemo-window NemoPlacesSidebar image {
+  margin-right: 10px;
+  -gtk-icon-size: 16px;
+}
+
+.nemo-window .sidebar label,
+.nemo-window NemoPlacesSidebar label {
+  padding: 0;
+  margin: 0;
+}
+
+/* Section headers (My Computer / Devices / Network) */
+.nemo-window .sidebar .sidebar-place-treeview,
+.nemo-window .sidebar treeview {
+  padding: 0;
+  background: transparent;
+}
+
+/* ---- List view column headers (~32px) ---- */
+.nemo-window treeview.view header button,
+.nemo-window .list-view treeview header button,
+.nemo-window .compact-view treeview header button {
+  padding: 8px 12px;
+  min-height: 32px;
+  border: none;
+  border-right: 1px solid #E5E5E5;
+  border-bottom: 1px solid #E5E5E5;
+  border-radius: 0;
+  background-color: #ffffff;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.75);
+  box-shadow: none;
+}
+
+.nemo-window treeview.view header button:hover,
+.nemo-window .list-view treeview header button:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.nemo-window treeview.view header button:last-child,
+.nemo-window .list-view treeview header button:last-child {
+  border-right: none;
+}
+
+/* List rows */
+.nemo-window .list-view treeview,
+.nemo-window .compact-view treeview {
+  padding: 0;
+}
+
+.nemo-window treeview.view {
+  padding: 2px 0;
+}
+
+/* ---- Status bar (~24px) ---- */
+.nemo-window statusbar,
+.nemo-window .statusbar {
+  padding: 4px 14px;
+  min-height: 24px;
+  border-top: 1px solid #E5E5E5;
+  background-color: #f3f3f3;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 0.92em;
+}
+
+/* Icon view spacing */
+.nemo-window .icon-view,
+.nemo-window iconview {
+  -NemoIconContainer-horizontal-adjust: 14;
+  -NemoIconContainer-vertical-adjust: 14;
+  -GtkIconView-item-padding: 10;
+}
+
+.nemo-window notebook > stack > * {
+  padding: 0;
+}
+
+/* Pane separator */
+.nemo-window paned > separator,
+.nemo-window .sidebar + separator {
+  background-color: #E5E5E5;
+  min-width: 1px;
+  min-height: 1px;
+}
+
+/* GTK menus / popovers opened from Nemo → 8px Win11 cards */
+.nemo-window menu,
+.nemo-window .menu,
+.nemo-window popover,
+.nemo-window .popover {
+  border-radius: 8px;
+}
+
+.nemo-window messagedialog,
+.nemo-window .dialog-vbox {
+  border-radius: 8px;
+}
+/* mint-win11 gtk3 overrides -- END */

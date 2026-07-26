@@ -91,6 +91,7 @@ theme_install() {
     theme_record_manifest
     theme_link_libadwaita "${wanted}"
     theme_style_mint_menu "${wanted}"
+    theme_style_gtk3_nemo "${wanted}"
     printf '%s' "${wanted}" >"${MW_STATE_DIR}/theme-name" 2>/dev/null || true
     return 0
   fi
@@ -138,6 +139,7 @@ theme_install() {
   theme_record_manifest
   theme_link_libadwaita "${wanted}"
   theme_style_mint_menu "${wanted}"
+  theme_style_gtk3_nemo "${wanted}"
   log_success "Theme installed: ${wanted}"
 }
 
@@ -194,6 +196,62 @@ theme_style_mint_menu() {
     cat "${override}" >>"${css}"
     log_debug "appended menu styles to ${css}"
   done
+  return 0
+}
+
+# -----------------------------------------------------------------------------
+# theme_style_gtk3_nemo — Windows 11 Explorer-like spacing for Nemo (GTK3)
+# Idempotent sentinel block in ~/.config/gtk-3.0/gtk.css. Does not replace any
+# user CSS outside the mint-win11 markers.
+# Arguments: $1 theme name (used to pick light/dark palette)
+# -----------------------------------------------------------------------------
+theme_style_gtk3_nemo() {
+  local name="$1"
+  local scheme="light"
+  [[ "${name}" == *-Dark || "${COLOR_SCHEME,,}" == "dark" ]] && scheme="dark"
+
+  local override="${MW_ASSETS_DIR}/themes/nemo-explorer-${scheme}.css"
+  if [[ ! -f "${override}" ]]; then
+    log_warn "Nemo GTK3 override missing: ${override}"
+    return 0
+  fi
+
+  is_dry_run && { log_info "[dry-run] would style Nemo via gtk-3.0/gtk.css"; return 0; }
+
+  local gtk3="${HOME}/.config/gtk-3.0"
+  local css="${gtk3}/gtk.css"
+  mkdir -p "${gtk3}"
+
+  if [[ -f "${css}" ]] && grep -q 'mint-win11 gtk3 overrides' "${css}"; then
+    if cmp -s <(sed -n '/mint-win11 gtk3 overrides -- BEGIN/,/mint-win11 gtk3 overrides -- END/p' "${css}") "${override}"; then
+      log_debug "Nemo GTK3 styles already current"
+      return 0
+    fi
+    sed -i '/mint-win11 gtk3 overrides -- BEGIN/,/mint-win11 gtk3 overrides -- END/d' "${css}"
+  fi
+
+  # Ensure the file exists even when the user had no prior gtk.css
+  touch "${css}"
+  printf '\n' >>"${css}"
+  cat "${override}" >>"${css}"
+  log_debug "appended Nemo GTK3 styles to ${css}"
+  return 0
+}
+
+# -----------------------------------------------------------------------------
+# theme_unstyle_gtk3_nemo — strip our gtk-3.0 sentinel block on uninstall
+# -----------------------------------------------------------------------------
+theme_unstyle_gtk3_nemo() {
+  local css="${HOME}/.config/gtk-3.0/gtk.css"
+  [[ -f "${css}" ]] || return 0
+  is_dry_run && return 0
+  if grep -q 'mint-win11 gtk3 overrides' "${css}"; then
+    sed -i '/mint-win11 gtk3 overrides -- BEGIN/,/mint-win11 gtk3 overrides -- END/d' "${css}"
+  fi
+  # Remove the file only when it is empty / whitespace after stripping
+  if [[ ! -s "${css}" ]] || [[ -z "$(tr -d '[:space:]' <"${css}")" ]]; then
+    rm -f "${css}"
+  fi
   return 0
 }
 
@@ -301,5 +359,6 @@ theme_remove_files() {
       safe_rm "${path}"
     fi
   done
+  theme_unstyle_gtk3_nemo
   rm -f "${MW_STATE_DIR}/theme-name" 2>/dev/null || true
 }

@@ -59,9 +59,13 @@ directory, everything is backed up first, and everything can be undone with one 
 - **Icons** — [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme) for
   applications, places, devices and MIME types (`Win11` / `Win11-dark`). Inheritance is
   patched to `hicolor` only so missing names never fall through to an unrelated pack.
-- **Cursors** — Fluent cursors, light and dark variants both installed (still from the
-  Fluent icon repository; no maintained Win11 Xcursor pack yet).
+- **Cursors** — Fluent by default; optional conversion of a mounted
+  `Windows/Cursors` tree with win2xcur into `Win11-cursors` (`USE_WINDOWS_CURSORS=auto`).
+  Microsoft cursors are never downloaded.
+- **Fonts** — Segoe UI / Segoe UI Variable imported only from a mounted
+  `Windows/Fonts` directory; otherwise Noto Sans. Never downloaded.
 - **GTK4 / libadwaita** — linked into `~/.config/gtk-4.0` so modern apps match too.
+- **Nemo** — Explorer-like spacing/selection via a GTK3 CSS sentinel (still Nemo).
 - **Start button** — an original Fluent style start glyph shipped with this repository.
 
 ### Taskbar

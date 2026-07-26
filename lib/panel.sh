@@ -446,6 +446,10 @@ panel_apply_applet_settings() {
   local icon_size=$(( PANEL_HEIGHT / 2 ))
   (( icon_size < 16 )) && icon_size=16
   (( icon_size > 32 )) && icon_size=32
+  # Windows 11's Start glyph sits with a little breathing room inside the
+  # 44–48px plate; 22px at the default 48px panel matches that padding better
+  # than a full half-height 24px glyph.
+  (( PANEL_HEIGHT <= 48 && icon_size > 22 )) && icon_size=22
 
   # Prefer MenuEleven when it is on the panel; otherwise style the stock menu.
   if panel_applet_instance "${MW_MENU_ELEVEN_UUID}" >/dev/null 2>&1; then
