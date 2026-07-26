@@ -4,7 +4,7 @@
 
 **Windows 11 style for Linux Mint 22.3 Cinnamon — native, reversible, no root.**
 
-[![ShellCheck](https://img.shields.io/badge/shellcheck-clean-brightgreen)](https://www.shellcheck.net/)
+[![CI](https://img.shields.io/badge/CI-ShellCheck%20%2B%20tests-brightgreen)](.github/workflows/lint.yml)
 [![Target](https://img.shields.io/badge/Linux%20Mint-22.3%20Cinnamon-87CF3E?logo=linuxmint&logoColor=white)](https://linuxmint.com/)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
@@ -13,24 +13,38 @@
 
 ---
 
-`mint-win11` restyles a stock **Linux Mint 22.3 Cinnamon** desktop toward Windows 11:
-centered taskbar, Fluent GTK theme, Win11 icons, Fluent (or imported Windows) pointers,
-Explorer-like Nemo defaults, and optional MenuEleven start layout.
+`mint-win11` transforms a stock **Linux Mint 22.3 Cinnamon** desktop into a clean Windows 11–inspired environment: centered taskbar, Fluent theme, Win11 icons, Fluent (or locally imported Windows) pointers, Explorer-like Nemo defaults, and an optional MenuEleven Start layout.
 
-It stays a real Cinnamon session. No shell replacement, no system package swaps, no
-background daemons. Changes live under your home directory, are backed up first, and
-can be undone with one command.
+It stays a real Cinnamon session — no shell replacement, no system package swaps, no background daemons. Changes live under your home directory, are backed up first, and can be undone with one command.
+
+## Features
+
+| Area | What you get |
+|------|----------------|
+| Theme | Fluent GTK + Cinnamon + WM (light/dark, accents, optional rounded corners) |
+| Icons | Win11 icon theme for apps, places, devices, and MIME types |
+| Pointers | Fluent cursors at 32px; optional win2xcur import from `Windows\Cursors` |
+| Fonts | Segoe UI only when copied from a Windows install you own; otherwise Noto Sans |
+| Taskbar | 48px bottom panel, centered window list, Win11-style indicators |
+| Start | Optional MenuEleven (Cinnamon Spices) with bundled start glyph |
+| Files | Nemo Explorer-oriented defaults and CSS polish |
+| Wallpapers | Windows partition, curated download, or generated art |
+| Safety | Full backup, automatic rollback on failure, component restore, dry-run |
+
+## Supported systems
+
+| Supported | Unsupported |
+|-----------|-------------|
+| Linux Mint **22.3** + **Cinnamon** | Other Mint versions (untested) |
+| | Ubuntu / Debian / Fedora / Arch as primary targets |
+| | MATE, Xfce, GNOME Shell, KDE Plasma |
+| | Servers / headless installs |
+
+The installer **aborts** when the detected OS/DE is not Mint 22.x Cinnamon.
 
 ## Screenshots
 
-All images are real 1920×1080 captures from an installed desktop. Full set:
-[`docs/screenshots/`](docs/screenshots/).
-
-### Before & after
-
-![Before vs after](docs/screenshots/before-after.png)
-
-*Stock Linux Mint Cinnamon compared with mint-win11 1.0 (Fluent theme, Win11 icons, centered taskbar, bloom wallpaper).*
+All images are real **1920×1080** captures. Full gallery: [`docs/screenshots/`](docs/screenshots/).
 
 ### Desktop
 
@@ -42,7 +56,7 @@ All images are real 1920×1080 captures from an installed desktop. Full set:
 
 ![Wallpaper](docs/screenshots/wallpaper.png)
 
-*Bloom wallpaper with a quiet desktop chrome.*
+*Bloom wallpaper.*
 
 ### Start menu
 
@@ -50,7 +64,7 @@ All images are real 1920×1080 captures from an installed desktop. Full set:
 |------|--------|
 | ![Start menu](docs/screenshots/start-menu.png) | ![Start search](docs/screenshots/start-menu-search.png) |
 
-*MenuEleven Start with Favorites, search, and footer actions.*
+*MenuEleven Start with Favorites and search.*
 
 ### File Explorer (Nemo)
 
@@ -62,76 +76,41 @@ All images are real 1920×1080 captures from an installed desktop. Full set:
 |-----------|----------|
 | ![Downloads](docs/screenshots/downloads.png) | ![Pictures](docs/screenshots/pictures.png) |
 
-*Explorer-oriented Nemo layout — sidebar, toolbar, and common folders.*
-
 ### Taskbar & tray
 
 | Taskbar | Calendar |
 |---------|----------|
 | ![Taskbar](docs/screenshots/taskbar.png) | ![Calendar](docs/screenshots/calendar.png) |
 
-![Notifications](docs/screenshots/notifications.png)
+| Notifications | Quick settings |
+|---------------|----------------|
+| ![Notifications](docs/screenshots/notifications.png) | ![Quick settings](docs/screenshots/quick-settings.png) |
 
-*Centered taskbar, calendar flyout, and notification center.*
+### Settings & apps
 
-### Apps & system
+| Settings | Appearance | Themes |
+|----------|------------|--------|
+| ![Settings](docs/screenshots/settings.png) | ![Appearance](docs/screenshots/appearance-settings.png) | ![Themes](docs/screenshots/themes.png) |
 
-| Terminal | Settings |
-|----------|----------|
-| ![Terminal](docs/screenshots/terminal.png) | ![Settings](docs/screenshots/settings.png) |
+| Terminal | Firefox |
+|----------|---------|
+| ![Terminal](docs/screenshots/terminal.png) | ![Firefox](docs/screenshots/firefox.png) |
 
-| Firefox | Calculator |
-|---------|------------|
-| ![Firefox](docs/screenshots/firefox.png) | ![Calculator](docs/screenshots/calculator.png) |
+### Chrome & pointers
 
-### Pointers & extras
+| Context menu | Alt+Tab | Workspaces |
+|--------------|---------|------------|
+| ![Context menu](docs/screenshots/context-menu.png) | ![Alt+Tab](docs/screenshots/alt-tab.png) | ![Workspaces](docs/screenshots/workspaces.png) |
 
 ![Mouse cursors](docs/screenshots/cursors.png)
 
-*Fluent / Win11 pointer roles (normal, text, resize, busy, hand, precision).*
+*Fluent pointers at 32px (`cursor-normal`, `cursor-text`, `cursor-hand`, `cursor-resize`, `cursor-busy`).*
 
-| Context menu | Workspaces |
-|--------------|------------|
-| ![Context menu](docs/screenshots/context-menu.png) | ![Workspaces](docs/screenshots/workspaces.png) |
+### Installer
 
-| Installer | Uninstall |
-|-----------|-----------|
-| ![Installer](docs/screenshots/installer.png) | ![Uninstall](docs/screenshots/uninstall.png) |
-
-## Features
-
-- **Fluent GTK + Cinnamon + WM** theme (light/dark, accent colours, optional rounded corners)
-- **Win11 icon theme** for apps, places, devices, and MIME types
-- **Mouse pointers** — Fluent by default; optional local conversion of `Windows\Cursors` via win2xcur
-- **Fonts** — Segoe UI only when copied from a Windows install you already own; otherwise Noto Sans
-- **48px bottom taskbar**, centered window list, Win11-style indicators
-- **Optional MenuEleven** start menu (Cinnamon Spices)
-- **Nemo** Explorer-oriented defaults and CSS polish
-- **Wallpapers** from a mounted Windows partition, curated download, or generated art
-- **Full backup + automatic rollback** on failure or Ctrl+C
-- **Idempotent** installer; **component restore** in the uninstaller
-- **No root required** for the core install (`sudo` only for optional APT packages you confirm)
-
-## Requirements
-
-| Item | Requirement |
-|------|-------------|
-| OS | Linux Mint **22.3** |
-| Desktop | **Cinnamon** (session must be running for live apply) |
-| Shell | Bash 4.4+ |
-| Tools | `curl`, `tar`, `unzip`, `rsync`, `python3`, `gsettings`, `dconf` |
-| Optional | `sassc` (theme tweaks), Pillow (wallpaper generation / icon resize), ImageMagick (win2xcur shadows) |
-
-## Supported / unsupported systems
-
-| Supported | Unsupported |
-|-----------|-------------|
-| Linux Mint 22.3 Cinnamon | Other Mint versions (not tested) |
-| | Ubuntu, Debian, Fedora, Arch, … |
-| | MATE, Xfce, GNOME Shell, KDE Plasma, Wayland-only sessions as primary target |
-| | Servers / headless installs |
-
-The installer **aborts** when the detected OS/DE is not Mint 22.x Cinnamon.
+| Install | Uninstall | Rollback |
+|---------|-----------|----------|
+| ![Installer](docs/screenshots/installer.png) | ![Uninstall](docs/screenshots/uninstall.png) | ![Rollback](docs/screenshots/rollback.png) |
 
 ## Quick start
 
@@ -155,13 +134,27 @@ Dry-run (no changes):
 3. Optional APT packages (`sassc`, etc.) are offered only when needed.
 4. Log out/in only if a component asks you to; most changes apply live.
 
-Flags: `./install.sh --help`
+```bash
+./install.sh --help
+```
+
+<details>
+<summary><strong>Useful install flags</strong></summary>
+
+| Flag | Effect |
+|------|--------|
+| `--light` / `--dark` | Color scheme |
+| `--accent NAME` | Fluent accent colour |
+| `--dry-run` | Print actions only |
+| `--yes` | Non-interactive confirmations |
+| `--force` | Re-apply even when already configured |
+| `--no-fonts` / `--no-wallpaper` / `--no-panel` / `--no-nemo` | Skip components |
+
+</details>
 
 ## Configuration
 
 Defaults: [`config/default.conf`](config/default.conf)
-
-Overrides (git-ignored):
 
 ```bash
 cp config/user.conf.example config/user.conf
@@ -169,19 +162,32 @@ cp config/user.conf.example config/user.conf
 ./install.sh
 ```
 
-Useful keys:
-
 | Key | Purpose |
 |-----|---------|
 | `COLOR_SCHEME` | `light` / `dark` |
 | `THEME_ACCENT` | Fluent accent name |
 | `PANEL_HEIGHT` / `CENTER_TASKBAR` | Taskbar geometry |
 | `USE_WINDOWS_CURSORS` | `auto` / `never` / `force` |
-| `WINDOWS_CURSORS_DIR` | Explicit path to `Windows/Cursors` |
+| `WINDOWS_CURSORS_DIR` | Path to `Windows/Cursors` |
 | `CURSOR_SIZE` | Pointer size (default `32`) |
 | `INSTALL_FONTS` | `auto` / `never` / `force` |
 | `WALLPAPER_SOURCE` | `auto` / `windows-partition` / `download` / `generate` / `none` |
 | `PINNED_APPS` | Comma-separated `.desktop` IDs |
+
+## Customization
+
+After install you can still use Cinnamon Settings (themes, panel, applets). Re-running `./install.sh` is idempotent and will not force-overwrite every key unless you pass `--force`.
+
+For pointer import from a mounted Windows volume:
+
+```bash
+# in config/user.conf
+USE_WINDOWS_CURSORS=force
+WINDOWS_CURSORS_DIR=/path/to/Windows/Cursors
+CURSOR_SIZE=32
+```
+
+Details: [`docs/CURSORS.md`](docs/CURSORS.md).
 
 ## Updating
 
@@ -189,9 +195,6 @@ Useful keys:
 git pull
 ./install.sh
 ```
-
-The installer is idempotent. Settings you changed in Cinnamon after install are not
-force-overwritten unless you use `--force` (see `--help`).
 
 ## Rollback / uninstall
 
@@ -205,18 +208,18 @@ force-overwritten unless you use `--force` (see `--help`).
 
 Backups live in `~/.local/share/mint-win11/backups/` (never inside the git tree).
 
-## Troubleshooting
+## Project structure
 
-| Symptom | What to try |
-|---------|-------------|
-| Still looks like Mint | Confirm Cinnamon session; run `./install.sh` again; Alt+F2 → `r` → Enter |
-| Pointer looks like Bibata | Ensure install finished; check `~/.icons/default` inherits Fluent / Win11-cursors |
-| Want exact Windows pointers | Mount a Windows volume with `\Windows\Cursors`, set `USE_WINDOWS_CURSORS=force` |
-| MenuEleven missing | Needs network once; falls back to stock Mint menu |
-| Theme build failed | Install `sassc` or disable rounded/solid tweaks in config |
-| Partial desktop after crash | Re-run `./uninstall.sh` — rollback should already have run |
-
-Logs: `~/.local/share/mint-win11/logs/`
+```
+install.sh / uninstall.sh   Entry points
+config/                     Defaults + user.conf.example
+lib/                        Bash modules + wallpaper helper
+assets/                     Shipped icons, CSS overlays
+docs/screenshots/           Release gallery
+docs/                       Deep-dive notes
+tests/                      ShellCheck + unit checks
+.github/                    Issue/PR templates + CI
+```
 
 ## Known limitations
 
@@ -228,45 +231,67 @@ Cinnamon is not Windows. Honest gaps:
 - Alt+Tab / Task View are the closest *native* Cinnamon modes, restyled
 - Some apps hard-code icons or cursors
 
-Details: [`docs/FINAL-POLISH.md`](docs/FINAL-POLISH.md), [`docs/CURSORS.md`](docs/CURSORS.md).
-
-## FAQ
-
-**Does this need root?**  
-No for the pack itself. Optional `sudo apt install …` is prompted and skippable.
-
-**Will it break my desktop?**  
-Failed runs trigger automatic rollback. Keep the pre-install backup until you are happy.
-
-**Can I use it on Ubuntu Cinnamon?**  
-Not supported. Detection requires Linux Mint.
-
-**Are Microsoft assets redistributed?**  
-No. Segoe and Windows cursors are copied only from a local Windows install. Wallpaper downloads use third-party curated URLs with verification — prefer a local Windows partition when possible.
-
-**Is MenuEleven required?**  
-No. Without it you get the stock Mint menu with the pack’s start icon.
+More detail: [`docs/FINAL-POLISH.md`](docs/FINAL-POLISH.md), [`docs/CURSORS.md`](docs/CURSORS.md).
 
 ## Roadmap
 
 - Broader Mint 22.x validation
 - Optional HiDPI profile presets
 - Community translations for installer strings
-- Packaging (optional) for Mint repositories — not required for v1.0
+- Optional packaging for Mint repositories (not required for v1.0)
 
-## Project layout
+## FAQ
 
-```
-install.sh / uninstall.sh
-config/             defaults + user.conf.example
-lib/                Bash modules + wallpaper helper
-assets/             shipped icons, CSS, helpers
-docs/screenshots/   release gallery (1920×1080)
-docs/               deep-dive notes
-tests/              ShellCheck + unit checks
-.github/            issue/PR templates + lint workflow
-LICENSE CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
-```
+<details>
+<summary><strong>Does this need root?</strong></summary>
+
+No for the pack itself. Optional `sudo apt install …` is prompted and skippable.
+</details>
+
+<details>
+<summary><strong>Will it break my desktop?</strong></summary>
+
+Failed runs trigger automatic rollback. Keep the pre-install backup until you are happy.
+</details>
+
+<details>
+<summary><strong>Can I use it on Ubuntu Cinnamon?</strong></summary>
+
+Not supported. Detection requires Linux Mint.
+</details>
+
+<details>
+<summary><strong>Are Microsoft assets redistributed?</strong></summary>
+
+No. Segoe and Windows cursors are copied only from a local Windows install. Prefer a local Windows partition for wallpapers when possible.
+</details>
+
+<details>
+<summary><strong>Is MenuEleven required?</strong></summary>
+
+No. Without it you get the stock Mint menu with the pack’s start icon.
+</details>
+
+## Troubleshooting
+
+| Symptom | What to try |
+|---------|-------------|
+| Still looks like Mint | Confirm Cinnamon session; re-run `./install.sh`; Alt+F2 → `r` → Enter |
+| Pointer looks like Bibata | Finish install; check `~/.icons/default` inherits Fluent / Win11-cursors |
+| Want exact Windows pointers | Mount `\Windows\Cursors`, set `USE_WINDOWS_CURSORS=force` |
+| MenuEleven missing | Needs network once; falls back to stock Mint menu |
+| Theme build failed | Install `sassc` or disable rounded/solid tweaks in config |
+| Partial desktop after crash | Run `./uninstall.sh` — rollback should already have run |
+
+Logs: `~/.local/share/mint-win11/logs/`
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
 
 ## Credits
 
@@ -284,14 +309,6 @@ LICENSE CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
 [GPL-3.0-or-later](LICENSE) for original mint-win11 code and assets.
 
 Upstream themes keep their own licenses. **Do not redistribute** Microsoft fonts or cursors.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-
-## Security
-
-See [SECURITY.md](SECURITY.md).
 
 ## Disclaimer
 

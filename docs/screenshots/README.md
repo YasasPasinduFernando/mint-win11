@@ -1,27 +1,26 @@
-# Release screenshots
+# Screenshots
 
-Real 1920×1080 captures from an installed **mint-win11** desktop on Linux Mint 22.3 Cinnamon.
+Real **1920×1080 PNG** captures from an installed **mint-win11** desktop on Linux Mint 22.3 Cinnamon.
 
-Personal usernames, hostnames, private files, and development clutter were cleared or redacted before packaging.
+No mockups. No post-capture compositing of UI chrome. Pointer theme: Fluent-cursors at **32px**.
 
 | File | Caption |
 |------|---------|
-| `desktop.png` / `desktop-light.png` | Clean light desktop with taskbar |
+| `desktop.png` / `desktop-light.png` | Clean light desktop with centered taskbar |
 | `desktop-dark.png` | Dark desktop variant |
-| `desktop-icons.png` | Desktop icons |
-| `wallpaper.png` | Bloom wallpaper, desktop only |
-| `start-menu.png` | Start menu (Favorites) |
-| `start-menu-pinned.png` | Start menu pinned apps |
+| `desktop-icons.png` | Desktop system icons |
+| `wallpaper.png` | Windows 11–style bloom wallpaper |
+| `start-menu.png` / `start-menu-pinned.png` | Start menu (Favorites) |
 | `start-menu-search.png` | Start search |
+| `taskbar.png` / `taskbar-hover.png` / `taskbar-running.png` | Taskbar states |
+| `system-tray.png` / `quick-settings.png` | System tray / status area |
+| `calendar.png` / `notifications.png` | Calendar and notification center |
 | `this-pc.png` | File manager — Computer |
-| `downloads.png` / `documents.png` / `pictures.png` | Common folders |
-| `file-explorer.png` | Nemo explorer layout |
-| `settings.png` / `appearance-settings.png` | System Settings |
-| `terminal.png` | Terminal |
-| `firefox.png` / `calculator.png` | Common apps |
-| `taskbar.png` / `taskbar-running.png` / `taskbar-hover.png` | Taskbar states |
-| `system-tray.png` / `calendar.png` / `notifications.png` | Tray flyouts |
-| `alt-tab.png` / `workspaces.png` / `context-menu.png` | Window management |
-| `cursor-*.png` / `cursors.png` | Mouse pointer roles |
-| `installer.png` / `uninstall.png` | Install / uninstall |
-| `before-after.png` | Before vs after comparison |
+| `documents.png` / `downloads.png` / `pictures.png` | Common folders |
+| `file-explorer.png` | Nemo Explorer-oriented layout |
+| `settings.png` / `appearance-settings.png` / `themes.png` | System Settings |
+| `terminal.png` / `firefox.png` / `calculator.png` | Common applications |
+| `context-menu.png` | Desktop context menu |
+| `alt-tab.png` / `workspaces.png` | Window and workspace switchers |
+| `cursor-normal.png` / `cursor-text.png` / `cursor-hand.png` / `cursor-resize.png` / `cursor-busy.png` / `cursors.png` | Pointer roles |
+| `installer.png` / `uninstall.png` / `rollback.png` | CLI install, uninstall, and rollback |
