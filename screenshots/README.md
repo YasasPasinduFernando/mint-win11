@@ -1,6 +1,5 @@
 # Screenshots
 
-Gallery used by the root README (before / after desktop and taskbar, pointer roles).
+Release media lives in [`docs/screenshots/`](../docs/screenshots/).
 
-Higher-resolution archives and migration evidence remain under
-[`assets/screenshots/`](../assets/screenshots/).
+This directory is kept only as a pointer so older links do not break.

@@ -23,19 +23,80 @@ can be undone with one command.
 
 ## Screenshots
 
-| Before | After |
-|--------|-------|
-| ![Before desktop](screenshots/01-before-desktop.png) | ![After desktop](screenshots/02-after-desktop.png) |
+All images are real 1920×1080 captures from an installed desktop. Full set:
+[`docs/screenshots/`](docs/screenshots/).
 
-![Side-by-side desktop](screenshots/03-compare-desktop.png)
+### Before & after
 
-| Taskbar before | Taskbar after |
-|----------------|---------------|
-| ![Before bar](screenshots/04-before-taskbar.png) | ![After bar](screenshots/05-after-taskbar.png) |
+![Before vs after](docs/screenshots/before-after.png)
 
-![Pointer roles](screenshots/07-mouse-cursors.png)
+*Stock Linux Mint Cinnamon compared with mint-win11 1.0 (Fluent theme, Win11 icons, centered taskbar, bloom wallpaper).*
 
-More detail: [`docs/`](docs/), [`assets/screenshots/`](assets/screenshots/).
+### Desktop
+
+| Light | Dark |
+|-------|------|
+| ![Light desktop](docs/screenshots/desktop-light.png) | ![Dark desktop](docs/screenshots/desktop-dark.png) |
+
+*Clean desktops with centered taskbar and Win11-style system icons.*
+
+![Wallpaper](docs/screenshots/wallpaper.png)
+
+*Bloom wallpaper with a quiet desktop chrome.*
+
+### Start menu
+
+| Open | Search |
+|------|--------|
+| ![Start menu](docs/screenshots/start-menu.png) | ![Start search](docs/screenshots/start-menu-search.png) |
+
+*MenuEleven Start with Favorites, search, and footer actions.*
+
+### File Explorer (Nemo)
+
+| Computer | Documents |
+|----------|-----------|
+| ![This PC](docs/screenshots/this-pc.png) | ![Documents](docs/screenshots/documents.png) |
+
+| Downloads | Pictures |
+|-----------|----------|
+| ![Downloads](docs/screenshots/downloads.png) | ![Pictures](docs/screenshots/pictures.png) |
+
+*Explorer-oriented Nemo layout — sidebar, toolbar, and common folders.*
+
+### Taskbar & tray
+
+| Taskbar | Calendar |
+|---------|----------|
+| ![Taskbar](docs/screenshots/taskbar.png) | ![Calendar](docs/screenshots/calendar.png) |
+
+![Notifications](docs/screenshots/notifications.png)
+
+*Centered taskbar, calendar flyout, and notification center.*
+
+### Apps & system
+
+| Terminal | Settings |
+|----------|----------|
+| ![Terminal](docs/screenshots/terminal.png) | ![Settings](docs/screenshots/settings.png) |
+
+| Firefox | Calculator |
+|---------|------------|
+| ![Firefox](docs/screenshots/firefox.png) | ![Calculator](docs/screenshots/calculator.png) |
+
+### Pointers & extras
+
+![Mouse cursors](docs/screenshots/cursors.png)
+
+*Fluent / Win11 pointer roles (normal, text, resize, busy, hand, precision).*
+
+| Context menu | Workspaces |
+|--------------|------------|
+| ![Context menu](docs/screenshots/context-menu.png) | ![Workspaces](docs/screenshots/workspaces.png) |
+
+| Installer | Uninstall |
+|-----------|-----------|
+| ![Installer](docs/screenshots/installer.png) | ![Uninstall](docs/screenshots/uninstall.png) |
 
 ## Features
 
@@ -197,13 +258,14 @@ No. Without it you get the stock Mint menu with the pack’s start icon.
 
 ```
 install.sh / uninstall.sh
-config/          defaults + user.conf.example
-lib/             Bash modules + wallpaper helper
-assets/          shipped icons, CSS, screenshot archive
-screenshots/     README gallery
-docs/            deep-dive notes
-tests/           ShellCheck + unit checks
-.github/         issue/PR templates + lint workflow
+config/             defaults + user.conf.example
+lib/                Bash modules + wallpaper helper
+assets/             shipped icons, CSS, helpers
+docs/screenshots/   release gallery (1920×1080)
+docs/               deep-dive notes
+tests/              ShellCheck + unit checks
+.github/            issue/PR templates + lint workflow
+LICENSE CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
 ```
 
 ## Credits
