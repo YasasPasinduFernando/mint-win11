@@ -139,8 +139,12 @@ ensure_dirs() {
 # -----------------------------------------------------------------------------
 link_runtime_dirs() {
   is_dry_run && return 0
-  [[ -d "${MW_ROOT}/logs" ]] && ln -sfn "${MW_LOG_DIR}" "${MW_ROOT}/logs/latest" 2>/dev/null || true
-  [[ -d "${MW_ROOT}/backup" ]] && ln -sfn "${MW_BACKUP_ROOT}" "${MW_ROOT}/backup/latest" 2>/dev/null || true
+  if [[ -d "${MW_ROOT}/logs" ]]; then
+    ln -sfn "${MW_LOG_DIR}" "${MW_ROOT}/logs/latest" 2>/dev/null || true
+  fi
+  if [[ -d "${MW_ROOT}/backup" ]]; then
+    ln -sfn "${MW_BACKUP_ROOT}" "${MW_ROOT}/backup/latest" 2>/dev/null || true
+  fi
   return 0
 }
 

@@ -324,7 +324,9 @@ backup_save_theme_files() {
   local name dir
   for name in "${names[@]}"; do
     for dir in "${MW_THEMES_DIR}/${name}" "${HOME}/.local/share/themes/${name}"; do
-      [[ -d "${dir}" ]] && rsync -a --exclude '.git' "${dir}" "${dest}/themes/" 2>/dev/null || true
+      if [[ -d "${dir}" ]]; then
+        rsync -a --exclude '.git' "${dir}" "${dest}/themes/" 2>/dev/null || true
+      fi
     done
   done
 
@@ -335,7 +337,9 @@ backup_save_theme_files() {
     value="${value//\'/}"
     [[ -z "${value}" ]] && continue
     for dir in "${MW_ICONS_DIR}/${value}" "${HOME}/.icons/${value}"; do
-      [[ -d "${dir}" ]] && rsync -a "${dir}" "${dest}/icons/" 2>/dev/null || true
+      if [[ -d "${dir}" ]]; then
+        rsync -a "${dir}" "${dest}/icons/" 2>/dev/null || true
+      fi
     done
   done
 
