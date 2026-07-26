@@ -24,8 +24,13 @@ assets/fonts/*
 
 # Caches and bytecode
 .cache/
-__pycache__/
+**/__pycache__/
 *.py[cod]
+*.pyc
+
+# Local tooling / capture drops
+/tmp/
+docs/assets/
 
 # Editors and OS noise
 *.swp
