@@ -14,7 +14,7 @@
 ---
 
 `mint-win11` restyles Linux Mint 22.3 Cinnamon to look and behave like a clean Windows 11
-installation: a centered 48px taskbar, a Fluent start menu, rounded windows, Fluent icons and
+installation: a centered 48px taskbar, a Fluent start menu, rounded windows, Win11 icons and
 cursors, Windows 11 wallpapers and Explorer-like file manager defaults.
 
 It stays a native Cinnamon desktop the whole time. No shell replacement, no system packages
@@ -56,9 +56,11 @@ directory, everything is backed up first, and everything can be undone with one 
 - **GTK, Cinnamon and window border theme** — [Fluent](https://github.com/vinceliuice/Fluent-gtk-theme),
   built from source for your chosen variant: light or dark, nine accent colors, optional rounded
   corners, solid or transparent panels, optional blur build.
-- **Icons** — [Fluent icon theme](https://github.com/vinceliuice/Fluent-icon-theme), accent matched
-  to the GTK theme.
-- **Cursors** — Fluent cursors, light and dark variants both installed.
+- **Icons** — [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme) for
+  applications, places, devices and MIME types (`Win11` / `Win11-dark`). Inheritance is
+  patched to `hicolor` only so missing names never fall through to an unrelated pack.
+- **Cursors** — Fluent cursors, light and dark variants both installed (still from the
+  Fluent icon repository; no maintained Win11 Xcursor pack yet).
 - **GTK4 / libadwaita** — linked into `~/.config/gtk-4.0` so modern apps match too.
 - **Start button** — an original Fluent style start glyph shipped with this repository.
 
@@ -248,7 +250,7 @@ mint-win11/
 │   ├── backup.sh           component backup and restore engine
 │   ├── rollback.sh         transaction stack, ERR/INT/TERM traps
 │   ├── theme.sh            Fluent GTK / Cinnamon / window borders
-│   ├── icons.sh            Fluent icons and the start glyph
+│   ├── icons.sh            Win11-icon-theme and the start glyph
 │   ├── cursor.sh           Fluent cursors
 │   ├── fonts.sh            Segoe UI import policy and typography
 │   ├── wallpaper.sh        three-tier wallpaper sourcing
@@ -333,7 +335,8 @@ Yes. It is idempotent and re-verifies everything.
 This project is a packaging, automation and safety layer around outstanding upstream work:
 
 - [Fluent GTK theme](https://github.com/vinceliuice/Fluent-gtk-theme) — vinceliuice, GPL-3.0
-- [Fluent icon theme and cursors](https://github.com/vinceliuice/Fluent-icon-theme) — vinceliuice, GPL-3.0
+- [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme) — yeyushengfan258, GPL-3.0
+- [Fluent icon theme and cursors](https://github.com/vinceliuice/Fluent-icon-theme) — vinceliuice, GPL-3.0 (cursors)
 - [windows-ui-assets](https://github.com/bartekl1/windows-ui-assets) — wallpaper mirror
 
 `mint-win11` itself is licensed under [GPL-3.0-or-later](LICENSE).

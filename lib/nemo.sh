@@ -69,6 +69,13 @@ nemo_apply_behavior() {
   gset org.nemo.preferences show-location-entry false
   gset org.nemo.desktop show-desktop-icons true
 
+  # Windows 11 style desktop places: This PC, Home, Recycle Bin, Network, mounts
+  gset org.nemo.desktop computer-icon-visible true
+  gset org.nemo.desktop home-icon-visible true
+  gset org.nemo.desktop trash-icon-visible true
+  gset org.nemo.desktop network-icon-visible true
+  gset org.nemo.desktop volumes-visible true
+
   # Explorer has no File/Edit menubar; Alt or the toolbar brings it back
   if is_true "${NEMO_HIDE_MENUBAR}"; then
     gset org.nemo.window-state start-with-menu-bar false

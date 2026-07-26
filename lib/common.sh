@@ -16,7 +16,7 @@ MW_LIB_COMMON=1
 # Project identity
 # -----------------------------------------------------------------------------
 MW_NAME="mint-win11"
-MW_VERSION="2.4.0"
+MW_VERSION="2.5.0"
 
 # -----------------------------------------------------------------------------
 # Repository layout (MW_ROOT is exported by install.sh / uninstall.sh)
@@ -56,6 +56,11 @@ MW_FLUENT_GTK_REPO="https://github.com/vinceliuice/Fluent-gtk-theme"
 MW_FLUENT_ICON_REPO="https://github.com/vinceliuice/Fluent-icon-theme"
 MW_FLUENT_GTK_API="https://api.github.com/repos/vinceliuice/Fluent-gtk-theme/releases/latest"
 MW_FLUENT_ICON_API="https://api.github.com/repos/vinceliuice/Fluent-icon-theme/releases/latest"
+# Application icons: Win11-icon-theme (Windows 11 artwork). Fluent icons remain
+# the source for cursors only. This repo has no GitHub Releases; we fetch main.
+MW_WIN11_ICON_REPO="https://github.com/yeyushengfan258/Win11-icon-theme"
+MW_WIN11_ICON_API="https://api.github.com/repos/yeyushengfan258/Win11-icon-theme/releases/latest"
+MW_WIN11_ICON_BRANCH_ZIP="${MW_WIN11_ICON_REPO}/archive/refs/heads/main.zip"
 
 # -----------------------------------------------------------------------------
 # Runtime flags (set from the command line)
@@ -277,27 +282,24 @@ theme_variant_name() {
 }
 
 # -----------------------------------------------------------------------------
-# icon_variant_name — Fluent icon theme name
-# Upstream naming: Fluent[-color][-dark]
+# icon_variant_name — Win11-icon-theme directory name
+# Upstream naming: Win11[-dark]. Folder colour accents are ignored so the
+# desktop always gets the default yellow Windows 11 folders.
 # -----------------------------------------------------------------------------
 icon_variant_name() {
-  local accent='' dark=''
-  case "${THEME_ACCENT,,}" in
-    default|"") accent='' ;;
-    *)          accent="-${THEME_ACCENT,,}" ;;
-  esac
-  [[ "${COLOR_SCHEME,,}" == "dark" ]] && dark='-dark'
-  printf 'Fluent%s%s' "${accent}" "${dark}"
+  if [[ "${COLOR_SCHEME,,}" == "dark" ]]; then
+    printf 'Win11-dark'
+  else
+    printf 'Win11'
+  fi
 }
 
 # -----------------------------------------------------------------------------
-# icon_color_variant — color argument for the upstream icon installer
+# icon_color_variant — reserved; Win11-icon-theme uses its own -t flags
+# Kept so existing call sites and tests remain stable.
 # -----------------------------------------------------------------------------
 icon_color_variant() {
-  case "${THEME_ACCENT,,}" in
-    default|"") printf 'standard' ;;
-    *)          printf '%s' "${THEME_ACCENT,,}" ;;
-  esac
+  printf 'default'
 }
 
 # -----------------------------------------------------------------------------
@@ -447,6 +449,8 @@ path_is_managed() {
     "${MW_ICONS_DIR}"/.Fluent*|\
     "${HOME}/.icons"/Fluent*|\
     "${HOME}/.icons"/.Fluent*|\
+    "${MW_ICONS_DIR}"/Win11*|\
+    "${HOME}/.icons"/Win11*|\
     "${MW_WALLPAPER_DIR}"|"${MW_WALLPAPER_DIR}"/*|\
     "${MW_FONTS_DIR}"|"${MW_FONTS_DIR}"/*|\
     "${MW_HICOLOR_APPS}/${MW_NAME}"-*|\

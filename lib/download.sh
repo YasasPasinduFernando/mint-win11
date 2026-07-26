@@ -144,8 +144,10 @@ except Exception:
     return 0
   fi
 
-  log_warn "GitHub API unavailable; falling back to the master branch archive"
-  printf '%s' "${repo}/archive/refs/heads/master.zip"
+  # Modern repos default to main; master is kept as a second chance in
+  # fetch_source when the first archive 404s.
+  log_warn "GitHub API unavailable; falling back to the main branch archive"
+  printf '%s' "${repo}/archive/refs/heads/main.zip"
 }
 
 # -----------------------------------------------------------------------------
@@ -173,7 +175,18 @@ fetch_source() {
   url="$(github_latest_tag_zip "${api}" "${repo}")"
 
   if ! download_file "${url}" "${archive}" "${name}"; then
-    return 1
+    # Repos without releases often use main while the fallback used to be
+    # master only; try the other common default branch once.
+    local alt=""
+    case "${url}" in
+      */heads/main.zip)   alt="${repo}/archive/refs/heads/master.zip" ;;
+      */heads/master.zip) alt="${repo}/archive/refs/heads/main.zip" ;;
+    esac
+    if [[ -n "${alt}" ]] && download_file "${alt}" "${archive}" "${name}"; then
+      :
+    else
+      return 1
+    fi
   fi
 
   is_dry_run && { printf '%s' "${work}/dry-run"; return 0; }
@@ -206,7 +219,55 @@ fetch_fluent_gtk() {
 }
 
 fetch_fluent_icons() {
+  # Still used for Fluent cursors only. Application icons come from Win11.
   fetch_source "${MW_FLUENT_ICON_API}" "${MW_FLUENT_ICON_REPO}" "Fluent-icon-theme" "install.sh"
+}
+
+# -----------------------------------------------------------------------------
+# fetch_win11_icons — Windows 11 style application/places/devices icons
+# -----------------------------------------------------------------------------
+fetch_win11_icons() {
+  # No GitHub Releases: prefer the pinned main-branch zip, with API as a no-op
+  # probe so logging stays consistent with the other fetchers.
+  local work="${MW_CACHE_DIR}/Win11-icon-theme"
+  local archive="${MW_CACHE_DIR}/Win11-icon-theme.zip"
+  local inner=""
+
+  if is_true "${USE_DOWNLOAD_CACHE:-true}" && [[ -d "${work}" ]]; then
+    inner="$(find "${work}" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -n1 || true)"
+    if [[ -n "${inner}" && -f "${inner}/install.sh" ]]; then
+      log_info "Using cached Win11-icon-theme source"
+      printf '%s' "${inner}"
+      return 0
+    fi
+  fi
+
+  if ! download_file "${MW_WIN11_ICON_BRANCH_ZIP}" "${archive}" "Win11-icon-theme"; then
+    # Fall through to the generic fetcher (API → main → master)
+    fetch_source "${MW_WIN11_ICON_API}" "${MW_WIN11_ICON_REPO}" "Win11-icon-theme" "install.sh"
+    return $?
+  fi
+
+  is_dry_run && { printf '%s' "${work}/dry-run"; return 0; }
+
+  rm -rf "${work}"
+  mkdir -p "${work}"
+  if ! unzip -q -o "${archive}" -d "${work}"; then
+    log_error "Archive is corrupt: ${archive}"
+    rm -rf "${work}" "${archive}"
+    return 1
+  fi
+
+  inner="$(find "${work}" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -n1 || true)"
+  if [[ -z "${inner}" || ! -f "${inner}/install.sh" ]]; then
+    log_error "Unexpected archive layout for Win11-icon-theme (missing install.sh)"
+    rm -rf "${work}"
+    return 1
+  fi
+
+  chmod +x "${inner}/install.sh" 2>/dev/null || true
+  log_success "Fetched Win11-icon-theme"
+  printf '%s' "${inner}"
 }
 
 # -----------------------------------------------------------------------------

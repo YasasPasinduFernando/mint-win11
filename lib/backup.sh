@@ -129,6 +129,11 @@ MW_BK_NEMO=(
   "org.nemo.icon-view default-zoom-level"
   "org.nemo.list-view default-zoom-level"
   "org.nemo.desktop show-desktop-icons"
+  "org.nemo.desktop computer-icon-visible"
+  "org.nemo.desktop home-icon-visible"
+  "org.nemo.desktop trash-icon-visible"
+  "org.nemo.desktop network-icon-visible"
+  "org.nemo.desktop volumes-visible"
 )
 
 MW_BK_KEYBINDINGS=(

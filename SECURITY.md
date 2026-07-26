@@ -48,8 +48,9 @@ entries. Once the script exits there is no attack surface left running.
 ## Third party code
 
 The installer downloads and runs the official installers from
-[Fluent-gtk-theme](https://github.com/vinceliuice/Fluent-gtk-theme) and
-[Fluent-icon-theme](https://github.com/vinceliuice/Fluent-icon-theme). Those scripts execute with
+[Fluent-gtk-theme](https://github.com/vinceliuice/Fluent-gtk-theme),
+[Fluent-icon-theme](https://github.com/vinceliuice/Fluent-icon-theme) (cursors), and
+[Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme). Those scripts execute with
 your user privileges. We pin to the projects' official release archives over HTTPS and verify the
 archive layout, but we do not audit their contents on every release. If you need a stronger
 guarantee, clone them yourself, review them, and point the cache at your reviewed copies.

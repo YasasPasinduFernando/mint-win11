@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # =============================================================================
-# lib/icons.sh — Fluent icon theme and the Windows style start icon
+# lib/icons.sh — Win11-icon-theme application icons and the start glyph
 # =============================================================================
-# The upstream installer also creates hidden shared base directories
-# (.Fluent-base, .Fluent-light-base, .Fluent-dark-base) that the visible themes
-# symlink into. They must be tracked, or an uninstall leaves dead data behind.
+# Application / places / devices icons come from Win11-icon-theme. Fluent icon
+# directories (not cursors) are removed on install so styles never mix.
+# Inherits is forced to hicolor only — never breeze — so Mint never falls back
+# to an unrelated KDE pack for missing names.
 # =============================================================================
 
 [[ -n "${MW_LIB_ICONS:-}" ]] && return 0
@@ -13,11 +14,20 @@ MW_LIB_ICONS=1
 : "${MW_START_ICON_NAME:=mint-win11-start}"
 
 # -----------------------------------------------------------------------------
-# icons_installed_dirs — every Fluent icon directory, hidden bases included
+# icons_installed_dirs — every Win11 icon theme directory we manage
 # -----------------------------------------------------------------------------
 icons_installed_dirs() {
   find "${MW_ICONS_DIR}" "${HOME}/.icons" -maxdepth 1 -type d \
-    \( -name 'Fluent*' -o -name '.Fluent-*base' \) 2>/dev/null | sort -u || true
+    -name 'Win11*' 2>/dev/null | sort -u || true
+}
+
+# -----------------------------------------------------------------------------
+# icons_legacy_fluent_dirs — Fluent *application* icon trees (never cursors)
+# -----------------------------------------------------------------------------
+icons_legacy_fluent_dirs() {
+  find "${MW_ICONS_DIR}" "${HOME}/.icons" -maxdepth 1 -type d \
+    \( -name 'Fluent' -o -name 'Fluent-*' -o -name '.Fluent-*' \) \
+    ! -name '*cursors' 2>/dev/null | sort -u || true
 }
 
 # -----------------------------------------------------------------------------
@@ -33,40 +43,100 @@ icons_is_present() {
 }
 
 # -----------------------------------------------------------------------------
-# icons_install — install the Fluent icon theme for the configured accent
+# icons_patch_inherits — keep fallbacks to hicolor only (no breeze mix)
+# -----------------------------------------------------------------------------
+icons_patch_inherits() {
+  local dir
+  is_dry_run && return 0
+  while IFS= read -r dir; do
+    [[ -f "${dir}/index.theme" ]] || continue
+    if grep -q '^Inherits=' "${dir}/index.theme" 2>/dev/null; then
+      sed -i 's/^Inherits=.*/Inherits=hicolor/' "${dir}/index.theme"
+    else
+      # Insert after the [Icon Theme] header if upstream ever omits Inherits
+      sed -i '/^\[Icon Theme\]/a Inherits=hicolor' "${dir}/index.theme"
+    fi
+  done < <(icons_installed_dirs)
+}
+
+# -----------------------------------------------------------------------------
+# icons_prefer_fullcolor — drop greyscale fixed-size places/devices panels
+# -----------------------------------------------------------------------------
+# Upstream ships places/{16,22,24} and devices/{16,22,24} as near-monochrome
+# panel glyphs. GTK prefers those exact sizes over scalable fullcolor SVGs, so
+# 24px folders/This PC/trash look washed out. Removing the grey fixed sizes
+# forces the colourful scalable artwork at every size (including HiDPI).
+# Symbolic/ and apps/ trees are left untouched.
+# -----------------------------------------------------------------------------
+icons_prefer_fullcolor() {
+  local dir context size
+  is_dry_run && return 0
+  while IFS= read -r dir; do
+    [[ -d "${dir}" ]] || continue
+    for context in places devices; do
+      for size in 16 22 24; do
+        local fixed="${dir:?}/${context}/${size}"
+        local fixed2x="${dir:?}/${context}@2x/${size}"
+        if [[ -d "${fixed}" ]]; then
+          rm -rf "${fixed}"
+        fi
+        # Matching @2x HiDPI aliases point at the same trees
+        if [[ -L "${fixed2x}" || -d "${fixed2x}" ]]; then
+          rm -rf "${fixed2x}"
+        fi
+      done
+    done
+  done < <(icons_installed_dirs)
+}
+
+# -----------------------------------------------------------------------------
+# icons_remove_legacy_fluent_icons — drop Fluent app icons; keep Fluent cursors
+# -----------------------------------------------------------------------------
+icons_remove_legacy_fluent_icons() {
+  local dir
+  is_dry_run && { log_info "[dry-run] would remove legacy Fluent application icons"; return 0; }
+  while IFS= read -r dir; do
+    [[ -n "${dir}" ]] || continue
+    log_info "Removing legacy Fluent icon theme: $(basename "${dir}")"
+    safe_rm "${dir}"
+  done < <(icons_legacy_fluent_dirs)
+}
+
+# -----------------------------------------------------------------------------
+# icons_install — install Win11-icon-theme (light + dark bases)
 # -----------------------------------------------------------------------------
 icons_install() {
-  local wanted color src
+  local wanted src
   wanted="$(icon_variant_name)"
-  color="$(icon_color_variant)"
 
   if icons_is_present "${wanted}" && ! is_true "${FORCE_REAPPLY}"; then
     log_info "Icon theme already installed: ${wanted}"
-    icons_record_manifest
-    icons_install_start_icon
-    return 0
+  else
+    src="$(fetch_win11_icons)" || { log_error "Could not obtain Win11-icon-theme"; return 1; }
+
+    safe_mkdir "${MW_ICONS_DIR}"
+
+    if is_dry_run; then
+      log_info "[dry-run] would install Win11-icon-theme into ${MW_ICONS_DIR}"
+      return 0
+    fi
+
+    # Default upstream install (no -t): Win11 + Win11-dark with yellow folders.
+    if ! ui_spinner_run "Installing Win11-icon-theme" \
+        env -C "${src}" ./install.sh -d "${MW_ICONS_DIR}"; then
+      log_error "The upstream Win11 icon installer failed (see ${MW_LOG_FILE})"
+      return 1
+    fi
+
+    if ! icons_is_present "${wanted}"; then
+      log_error "Icon theme '${wanted}' is missing after installation"
+      return 1
+    fi
   fi
 
-  src="$(fetch_fluent_icons)" || { log_error "Could not obtain the Fluent icon theme"; return 1; }
-
-  safe_mkdir "${MW_ICONS_DIR}"
-
-  if is_dry_run; then
-    log_info "[dry-run] would install icon theme variant '${color}'"
-    return 0
-  fi
-
-  if ! ui_spinner_run "Installing Fluent icons (${color})" \
-      env -C "${src}" ./install.sh -d "${MW_ICONS_DIR}" "${color}"; then
-    log_error "The upstream icon installer failed (see ${MW_LOG_FILE})"
-    return 1
-  fi
-
-  if ! icons_is_present "${wanted}"; then
-    log_error "Icon theme '${wanted}' is missing after installation"
-    return 1
-  fi
-
+  icons_patch_inherits
+  icons_prefer_fullcolor
+  icons_remove_legacy_fluent_icons
   icons_record_manifest
   icons_install_start_icon
   icons_refresh_cache
@@ -74,7 +144,7 @@ icons_install() {
 }
 
 # -----------------------------------------------------------------------------
-# icons_record_manifest — track visible themes and hidden shared bases
+# icons_record_manifest — track Win11 theme directories we own
 # -----------------------------------------------------------------------------
 icons_record_manifest() {
   local dir
@@ -119,9 +189,6 @@ icons_install_start_icon() {
 
 # -----------------------------------------------------------------------------
 # icons_svg_renders — true when an SVG can actually be rasterised
-# A file can be well-formed XML and still be unusable: librsvg rejects invalid
-# byte sequences, and GdkPixbuf only recognises SVG from a short prefix, so a
-# long leading comment makes the root element invisible to type detection.
 # Arguments: $1 path
 # -----------------------------------------------------------------------------
 icons_svg_renders() {
@@ -150,9 +217,12 @@ icons_refresh_cache() {
   is_dry_run && return 0
   local dir
   while IFS= read -r dir; do
-    [[ -d "${dir}" && "${dir}" != *"/.Fluent"* ]] || continue
+    [[ -d "${dir}" ]] || continue
     gtk-update-icon-cache -f -t "${dir}" >/dev/null 2>&1 || true
   done < <(icons_installed_dirs)
+  if [[ -d "${HOME}/.local/share/icons/hicolor" ]]; then
+    gtk-update-icon-cache -f -t "${HOME}/.local/share/icons/hicolor" >/dev/null 2>&1 || true
+  fi
   return 0
 }
 
@@ -174,7 +244,7 @@ icons_apply() {
 }
 
 # -----------------------------------------------------------------------------
-# icons_remove_files — delete Fluent icons, hidden bases and the start icon
+# icons_remove_files — delete Win11 icons and the start icon
 # -----------------------------------------------------------------------------
 icons_remove_files() {
   local dir

@@ -218,8 +218,8 @@ verify_removed() {
 
   local leftovers
   leftovers="$(find "${MW_THEMES_DIR}" "${HOME}/.local/share/themes" "${MW_ICONS_DIR}" "${HOME}/.icons" \
-    -maxdepth 1 \( -name 'Fluent*' -o -name '.Fluent-*base' \) 2>/dev/null | wc -l || true)"
-  verify_check "No Fluent theme or icon leftovers" "$(( leftovers == 0 ? 0 : 1 ))"
+    -maxdepth 1 \( -name 'Fluent*' -o -name '.Fluent-*' -o -name 'Win11*' \) 2>/dev/null | wc -l || true)"
+  verify_check "No Fluent/Win11 theme or icon leftovers" "$(( leftovers == 0 ? 0 : 1 ))"
 
   verify_check "Wallpaper directory removed" \
     "$( [[ ! -d "${MW_WALLPAPER_DIR}" ]] && echo 0 || echo 1 )"

@@ -5,6 +5,27 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] — 2026-07-26
+
+### Changed
+- **Icon theme migration.** Application, places, devices, MIME and category icons
+  now come from [Win11-icon-theme](https://github.com/yeyushengfan258/Win11-icon-theme)
+  (`Win11` / `Win11-dark`) instead of Fluent. Fluent GTK/Cinnamon theme and Fluent
+  cursors are unchanged.
+- **Inheritance.** Upstream `Inherits=hicolor,breeze` is rewritten to
+  `Inherits=hicolor` so missing icons never pull KDE Breeze artwork.
+- **Desktop places.** Nemo now shows This PC, Home, Recycle Bin, Network and
+  mounted volumes with the Win11 places artwork.
+- Legacy Fluent application icon directories are removed on install so styles do
+  not mix; Fluent cursors remain.
+
+### Honest trade-offs
+- Win11-icon-theme coverage is large but not universal; rare apps still fall
+  back to hicolor (app-shipped) icons, which may not match the Win11 look.
+- Folder accent colours from the Fluent GTK accent are no longer mirrored in
+  the icon pack (Win11 default yellow folders).
+- Some symbolic panel glyphs are still greyscale by design (status icons).
+
 ## [2.4.0] — 2026-07-26
 
 Ruthless Windows 11 visual audit. Stops claiming visual identity; documents
@@ -258,6 +279,7 @@ A full rewrite around a component-based backup engine and a transactional instal
 Initial release: Fluent theme, icons and cursors, wallpapers, Cinnamon and Nemo tweaks, a
 timestamped backup, logging and an uninstaller.
 
+[2.5.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.5.0
 [2.4.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.4.0
 [2.3.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.3.0
 [2.2.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.2.0

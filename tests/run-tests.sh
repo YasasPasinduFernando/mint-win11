@@ -137,14 +137,14 @@ test_theme_names() {
   assert_equals "dark + purple accent" "Fluent-purple-Dark" "$(theme_variant_name)"
 
   COLOR_SCHEME=light THEME_ACCENT=default
-  assert_equals "icon theme, light" "Fluent" "$(icon_variant_name)"
+  assert_equals "icon theme, light" "Win11" "$(icon_variant_name)"
 
   COLOR_SCHEME=dark THEME_ACCENT=default
-  assert_equals "icon theme, dark" "Fluent-dark" "$(icon_variant_name)"
+  assert_equals "icon theme, dark" "Win11-dark" "$(icon_variant_name)"
 
   COLOR_SCHEME=dark THEME_ACCENT=teal
-  assert_equals "icon theme, teal dark" "Fluent-teal-dark" "$(icon_variant_name)"
-  assert_equals "icon installer argument" "teal" "$(icon_color_variant)"
+  assert_equals "icon theme, teal dark (accent ignored)" "Win11-dark" "$(icon_variant_name)"
+  assert_equals "icon installer argument" "default" "$(icon_color_variant)"
 
   COLOR_SCHEME=light
   assert_equals "cursor, light" "Fluent-cursors" "$(cursor_variant_name)"
@@ -239,7 +239,8 @@ test_panel_layout() {
 test_path_safety() {
   section "Path safety guard"
   assert_true  "manages our themes"    path_is_managed "${MW_THEMES_DIR}/Fluent-Light"
-  assert_true  "manages hidden bases"  path_is_managed "${MW_ICONS_DIR}/.Fluent-base"
+  assert_true  "manages Win11 icons"   path_is_managed "${MW_ICONS_DIR}/Win11"
+  assert_true  "manages Fluent cursors" path_is_managed "${MW_ICONS_DIR}/Fluent-cursors"
   assert_true  "manages our fonts"     path_is_managed "${MW_FONTS_DIR}/segoeui.ttf"
   assert_false "refuses home"          path_is_managed "${HOME}"
   assert_false "refuses documents"     path_is_managed "${HOME}/Documents"

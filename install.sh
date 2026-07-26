@@ -301,7 +301,8 @@ main() {
   ui_step "Verifying network access to the upstream projects"
   net_require
   url_verify "${MW_FLUENT_GTK_REPO}"  || die "Fluent GTK theme repository is unreachable"
-  url_verify "${MW_FLUENT_ICON_REPO}" || die "Fluent icon theme repository is unreachable"
+  url_verify "${MW_FLUENT_ICON_REPO}" || die "Fluent icon/cursor repository is unreachable"
+  url_verify "${MW_WIN11_ICON_REPO}"  || die "Win11-icon-theme repository is unreachable"
   log_success "Upstream repositories verified"
 
   # --- 4. backup ------------------------------------------------------------
