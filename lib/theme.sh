@@ -338,7 +338,26 @@ theme_apply() {
     gset org.gnome.desktop.interface color-scheme "prefer-light"
   fi
 
+  # Override /etc/gtk-3.0/settings.ini (often Yaru) for apps that read this file.
+  theme_write_gtk3_settings_ini "${name}"
+
   log_success "Applied theme ${name}"
+}
+
+# -----------------------------------------------------------------------------
+# theme_write_gtk3_settings_ini — user GTK3 settings matching the active scheme
+# -----------------------------------------------------------------------------
+theme_write_gtk3_settings_ini() {
+  local name="$1"
+  local prefer="0"
+  [[ "${COLOR_SCHEME,,}" == "dark" ]] && prefer="1"
+  is_dry_run && return 0
+  mkdir -p "${HOME}/.config/gtk-3.0"
+  cat >"${HOME}/.config/gtk-3.0/settings.ini" <<EOF
+[Settings]
+gtk-theme-name = ${name}
+gtk-application-prefer-dark-theme = ${prefer}
+EOF
 }
 
 # -----------------------------------------------------------------------------

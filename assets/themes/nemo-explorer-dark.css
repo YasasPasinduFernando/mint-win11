@@ -97,20 +97,55 @@
 
 .nemo-window .sidebar,
 .nemo-window NemoPlacesSidebar,
-.nemo-window .nemo-places-sidebar {
+.nemo-window .nemo-places-sidebar,
+.nemo-window .nemo-places-sidebar.frame {
   padding: 10px 0 8px 0;
   background-color: #1c1c1c;
+  border: none;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
   /* No min-width: Nemo persists paned width in gsettings; CSS must not fight it. */
+}
+
+/* TreeView fills the pane — must set .view bg or light base shows through. */
+.nemo-window .sidebar .view,
+.nemo-window .sidebar iconview,
+.nemo-window .sidebar row,
+.nemo-window .sidebar treeview,
+.nemo-window .sidebar .sidebar-place-treeview,
+.nemo-window .places-treeview,
+.nemo-window .places-treeview.view,
+.nemo-window NemoPlacesSidebar .view,
+.nemo-window NemoPlacesSidebar row {
+  background-color: #1c1c1c;
+  background-image: none;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nemo-window .sidebar .frame,
+.nemo-window .sidebar scrolledwindow,
+.nemo-window .sidebar viewport,
+.nemo-window .nemo-places-sidebar scrolledwindow,
+.nemo-window .nemo-places-sidebar viewport {
+  background-color: #1c1c1c;
+  background-image: none;
+  border: none;
 }
 
 .nemo-window .sidebar row,
 .nemo-window .sidebar .cell,
-.nemo-window NemoPlacesSidebar row {
+.nemo-window NemoPlacesSidebar row,
+.nemo-window .places-treeview .view.cell {
   padding: 6px 10px;
   margin: 1px 8px;
   border-radius: 4px;
   min-height: 36px;
+}
+
+.nemo-window .sidebar label,
+.nemo-window NemoPlacesSidebar label,
+.nemo-window .places-treeview label {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .nemo-window .sidebar .sidebar-icon,
@@ -145,13 +180,38 @@
 }
 
 .nemo-window statusbar,
-.nemo-window .statusbar {
+.nemo-window .statusbar,
+.nemo-window .nemo-status-bar {
   padding: 4px 14px;
   min-height: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background-color: #202020;
+  background-image: none;
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.92em;
+}
+
+.nemo-window statusbar label,
+.nemo-window .statusbar label,
+.nemo-window statusbar button,
+.nemo-window .statusbar button,
+.nemo-window statusbar scale,
+.nemo-window .statusbar scale {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Path / location bar strip above the view */
+.nemo-window .path-bar,
+.nemo-window .nemo-pathbar,
+.nemo-window NemoPathBar,
+.nemo-window .path-bar-box,
+.nemo-window notebook header.top,
+.nemo-window notebook > header {
+  background-color: #202020;
+  background-image: none;
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .nemo-window .icon-view,
