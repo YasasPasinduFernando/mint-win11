@@ -10,7 +10,7 @@
 [[ -n "${MW_LIB_ICONS:-}" ]] && return 0
 MW_LIB_ICONS=1
 
-MW_START_ICON_NAME="mint-win11-start"
+: "${MW_START_ICON_NAME:=mint-win11-start}"
 
 # -----------------------------------------------------------------------------
 # icons_installed_dirs — every Fluent icon directory, hidden bases included

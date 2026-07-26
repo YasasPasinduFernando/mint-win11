@@ -1,0 +1,36 @@
+mint-win11 vs Windows 11 — remaining differences after the 2.4.0 audit
+======================================================================
+
+This pack does NOT look identical to Windows 11. Closest stable Cinnamon setup.
+
+MATCHED (measured)
+- Taskbar height: 48px (Win11 default 48)
+- Taskbar button width: 44px (Win11 default 44) via min-width
+- Icon size request: 24px (Win11 default 24)
+- Window corner radius: ~8px (Fluent-round / Win11 ~8px)
+- Alt+Tab mode: icons+thumbnails (best native thumbnail switcher)
+- Win+Tab: Scale overview (closest native Task View)
+
+FIXED THIS PASS
+- Panel was rgba 0.92 → wallpaper washed icons. Now solid #F3F3F3 / #202020
+  (Cinnamon cannot blur mica; opaque is the honest fix)
+- CSS padding never applied (GWL inline padding:0). min-width:44px does
+- Start was far-left; MenuEleven now sits in the centre with pinned apps
+- Mint Menu cannot do pinned/Recommended; MenuEleven installed instead
+
+STILL DIFFERENT (cannot or will not claim match)
+1. Start logo — original 4-pane SVG, NOT the Microsoft trademarked logo
+2. Icon artwork — Fluent SVGs at 24px are softer/flatter than Win11 assets;
+   no CSS opacity was dimming them (verified). Different icon set, period.
+3. No acrylic/mica blur on taskbar or Start (St/Cinnamon limitation)
+4. MenuEleven ≈ Win11 layout but: labeled footer buttons, Favorites/Recent
+   naming, no Microsoft tiles, no account flyout, no acrylic
+5. Tray is individual applets, not Win11 Quick Settings pill group
+6. No Snap layouts hover flyout on maximize
+7. Exact Task View (windows + desktops strip) needs Cinnamon source changes
+8. Desktop icon label colour/shadow differs from Win11
+9. Fonts: Noto Sans unless Segoe UI is imported from a Windows partition
+10. Indicator pills are approximate (St cannot draw Win11's exact shapes)
+
+Do not describe this desktop as "looking like Windows 11" without listing
+the gaps above.

@@ -148,7 +148,10 @@ verify_settings() {
   if is_true "${CENTER_TASKBAR}"; then
     local applets
     applets="$(gget org.cinnamon enabled-applets)"
-    if [[ "${applets}" == *"center:0:grouped-window-list"* || "${applets}" == *"center:0:window-list"* ]]; then
+    # Start may occupy center:0 (Windows 11 layout); the window list just needs
+    # to live somewhere in the centre zone.
+    if [[ "${applets}" == *":center:"*":grouped-window-list@cinnamon.org:"* \
+       || "${applets}" == *":center:"*":window-list@cinnamon.org:"* ]]; then
       verify_check "Window list centered" 0
     else
       verify_check "Window list centered" 1

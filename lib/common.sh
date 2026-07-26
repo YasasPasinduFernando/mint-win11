@@ -16,7 +16,7 @@ MW_LIB_COMMON=1
 # Project identity
 # -----------------------------------------------------------------------------
 MW_NAME="mint-win11"
-MW_VERSION="2.3.0"
+MW_VERSION="2.4.0"
 
 # -----------------------------------------------------------------------------
 # Repository layout (MW_ROOT is exported by install.sh / uninstall.sh)
@@ -46,6 +46,7 @@ MW_ICONS_DIR="${HOME}/.local/share/icons"
 MW_FONTS_DIR="${HOME}/.local/share/fonts/${MW_NAME}"
 MW_WALLPAPER_DIR="${HOME}/.local/share/backgrounds/${MW_NAME}"
 MW_HICOLOR_APPS="${HOME}/.local/share/icons/hicolor/scalable/apps"
+MW_START_ICON_NAME="${MW_START_ICON_NAME:-mint-win11-start}"
 MW_GTK4_DIR="${HOME}/.config/gtk-4.0"
 
 # -----------------------------------------------------------------------------

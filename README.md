@@ -68,12 +68,14 @@ directory, everything is backed up first, and everything can be undone with one 
 - **Window list centered**, start button left, tray and clock right — the Windows 11 arrangement,
   built from Cinnamon's own panel zones.
 - Icon-only grouped window buttons with configurable pinned apps.
+- Optional **MenuEleven** start menu (Cinnamon Spices) for a Windows 11-style layout
+  (search top, pinned grid, Recommended). Still a Cinnamon applet, not Windows Start.
 - Panel icon sizes scaled to the panel height so nothing looks cramped or oversized.
 
 ### Desktop behavior
 
-- Windows-style Alt+Tab (`icons+thumbnails`: app icons, window titles and a live preview in one
-  rounded card), Snap Assist style edge tiling, no hot corners.
+- Alt+Tab uses Cinnamon's `icons+thumbnails` switcher (best native thumbnail mode), restyled;
+  Snap Assist style edge tiling; no hot corners. Not the Windows 11 switcher.
 - `Super+Tab` opens Scale, Cinnamon's window overview — the closest native match to the Windows 11
   Task View. The stock `Ctrl+Alt+Down` binding keeps working.
 - Short, subtle window animations at Windows-like speed.

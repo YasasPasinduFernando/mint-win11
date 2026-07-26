@@ -5,6 +5,35 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] — 2026-07-26
+
+Ruthless Windows 11 visual audit. Stops claiming visual identity; documents
+every remaining gap. Fixes that survived measurement:
+
+### Fixed
+- **Faded taskbar icons (panel alpha).** The panel was `rgba(..., 0.92)`, so
+  wallpaper colour bled through every icon. Cinnamon cannot blur mica behind
+  the panel, so the panel is now solid `#F3F3F3` / `#202020`.
+- **Taskbar button width.** GWL forces `padding-left/right: 0` as an inline
+  style, so earlier CSS padding never applied. `min-width: 44px` matches the
+  Windows 11 default button width and actually lands.
+- **Start button position.** Start was on the far left; Windows 11 centres it
+  with the pinned apps. The start applet now shares the centre zone with the
+  window list.
+- **Start menu structure.** Restyling Mint Menu cannot produce a pinned grid
+  + Recommended layout. The pack now installs **MenuEleven** (`menueleven@djb`,
+  actively maintained on Cinnamon Spices, last updated 2026-06-15) — a
+  Cinnamenu fork preconfigured for a Windows 11 layout. Still not Windows 11.
+
+### Honest limitations (unchanged by this pack)
+- Start logo is original artwork, not the Microsoft trademarked logo.
+- Fluent icons at 24px are softer than Windows 11's own assets (SVG AA + a
+  flatter design language). No CSS opacity was dimming them.
+- No acrylic/mica blur on panel or Start (Cinnamon/St limitation).
+- No Quick Settings flyout; tray icons stay individual applets.
+- Window radius is already Fluent's 8px; Windows 11 is also ~8px — matched.
+- Exact Task View (windows + desktops in one surface) needs Cinnamon patches.
+
 ## [2.3.0] — 2026-07-26
 
 A final taskbar and window-switching polish pass. No installer, backup,
@@ -229,6 +258,7 @@ A full rewrite around a component-based backup engine and a transactional instal
 Initial release: Fluent theme, icons and cursors, wallpapers, Cinnamon and Nemo tweaks, a
 timestamped backup, logging and an uninstaller.
 
+[2.4.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.4.0
 [2.3.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.3.0
 [2.2.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.2.0
 [2.1.0]: https://github.com/YOUR-USERNAME/mint-win11/releases/tag/v2.1.0

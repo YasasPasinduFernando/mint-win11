@@ -2,10 +2,9 @@
 # =============================================================================
 # lib/panel.sh — taskbar geometry, applet layout and applet settings
 # =============================================================================
-# This is what makes a Cinnamon panel read as a Windows 11 taskbar:
+# This is what makes a Cinnamon panel closer to a Windows 11 taskbar:
 #   * 48px bottom panel
-#   * start button on the far left
-#   * window list centered
+#   * start button + window list centered together (not Start on the far left)
 #   * system tray, clock and show-desktop corner on the right
 #
 # Applet settings live in ~/.config/cinnamon/spices/<uuid>/<instance>.json.
@@ -18,10 +17,18 @@ MW_LIB_PANEL=1
 
 MW_SPICES_DIR="${MW_SPICES_DIR:-${HOME}/.config/cinnamon/spices}"
 MW_PANEL_ID=1
+MW_MENU_ELEVEN_UUID="menueleven@djb"
+MW_MENU_ELEVEN_URL="https://cinnamon-spices.linuxmint.com/files/applets/menueleven@djb.zip"
 
-# Applets that belong in the centre when the Windows 11 taskbar is requested
-MW_CENTER_APPLETS=(grouped-window-list@cinnamon.org window-list@cinnamon.org)
-# Applets that always stay on the left, in this order
+# Applets that belong in the centre, in this order.
+# MenuEleven (Win11-layout start) sits with the pinned apps — the Windows 11
+# arrangement. The stock Mint menu stays on the left as a fallback so existing
+# layout tests and users without MenuEleven keep a stable start button.
+MW_CENTER_APPLETS=(
+  menueleven@djb
+  grouped-window-list@cinnamon.org
+  window-list@cinnamon.org
+)
 MW_LEFT_APPLETS=(menu@cinnamon.org)
 # Separators are moved to the front of the tray: next to a lone start button
 # they read as a stray vertical line, which Windows 11 does not have.
@@ -33,6 +40,7 @@ MW_DIVIDER_APPLETS=(separator@cinnamon.org)
 panel_apply() {
   panel_apply_geometry
   panel_apply_zone_sizes
+  panel_install_menu_eleven
   is_true "${CENTER_TASKBAR}" && panel_apply_layout
   panel_apply_favorites
   panel_apply_applet_settings
@@ -138,6 +146,9 @@ if not entries:
     sys.exit(1)
 
 left, middle, right, divider, foreign = [], [], [], [], []
+# Prefer MenuEleven over the stock Mint menu when both are present.
+have_menu_eleven = any(e.split(":")[3] == "menueleven@djb"
+                       for e in entries if len(e.split(":")) >= 5)
 
 for entry in entries:
     parts = entry.split(":")
@@ -148,6 +159,9 @@ for entry in entries:
     if panel != f"panel{panel_id}":
         foreign.append(entry)          # other monitors/panels stay untouched
         continue
+    # Drop the stock menu when MenuEleven is the active start button.
+    if have_menu_eleven and uuid == "menu@cinnamon.org":
+        continue
     if uuid in center:
         middle.append((uuid, instance))
     elif uuid in dividers:
@@ -157,8 +171,11 @@ for entry in entries:
     else:
         right.append((uuid, instance))
 
+center_priority = os.environ.get("MW_CENTER_LIST", "").split()
 left.sort(key=lambda item: left_priority.index(item[0])
           if item[0] in left_priority else len(left_priority))
+middle.sort(key=lambda item: center_priority.index(item[0])
+            if item[0] in center_priority else len(center_priority))
 right = divider + right
 
 rebuilt = []
@@ -169,6 +186,93 @@ for zone, items in (("left", left), ("center", middle), ("right", right)):
 rebuilt.extend(foreign)
 print("[" + ", ".join(f"'{item}'" for item in rebuilt) + "]")
 PY
+}
+
+# -----------------------------------------------------------------------------
+# panel_install_menu_eleven — download and install the Win11-layout menu applet
+#
+# MenuEleven (menueleven@djb) is a Cinnamenu fork published on Cinnamon Spices
+# with a Windows 11 layout (search top, pinned grid, Recommended, user + power
+# at the bottom). It is still not Windows 11 — it is the closest maintained
+# native alternative. Falls back silently to the stock Mint menu on failure.
+# -----------------------------------------------------------------------------
+panel_install_menu_eleven() {
+  is_true "${USE_MENU_ELEVEN}" || { log_debug "MenuEleven disabled by config"; return 0; }
+
+  local dest="${HOME}/.local/share/cinnamon/applets/${MW_MENU_ELEVEN_UUID}"
+  if [[ -f "${dest}/metadata.json" ]]; then
+    log_debug "MenuEleven already installed"
+    panel_ensure_menu_eleven_on_panel
+    return 0
+  fi
+
+  is_dry_run && { log_info "[dry-run] would install MenuEleven from Cinnamon Spices"; return 0; }
+
+  if ! has_cmd cinnamon-install-spice; then
+    log_warn "cinnamon-install-spice missing; keeping the stock Mint menu"
+    return 0
+  fi
+
+  local archive extract
+  archive="${MW_CACHE_DIR}/menueleven@djb.zip"
+  extract="${MW_CACHE_DIR}/menueleven@djb"
+  safe_mkdir "${MW_CACHE_DIR}"
+  rm -rf "${extract}"
+
+  log_info "Downloading MenuEleven (Windows 11 layout menu applet)"
+  if ! download_file "${MW_MENU_ELEVEN_URL}" "${archive}" "MenuEleven"; then
+    log_warn "MenuEleven download failed; keeping the stock Mint menu"
+    return 0
+  fi
+
+  if ! unzip -qo "${archive}" -d "${extract}"; then
+    log_warn "MenuEleven archive could not be extracted; keeping the stock Mint menu"
+    return 0
+  fi
+
+  local src
+  src="$(find "${extract}" -maxdepth 2 -type d -name "${MW_MENU_ELEVEN_UUID}" | head -n1 || true)"
+  if [[ -z "${src}" || ! -f "${src}/metadata.json" ]]; then
+    log_warn "MenuEleven archive layout unexpected; keeping the stock Mint menu"
+    return 0
+  fi
+
+  if ! cinnamon-install-spice applet "${src}" >/dev/null 2>&1; then
+    log_warn "MenuEleven install failed; keeping the stock Mint menu"
+    return 0
+  fi
+
+  log_success "MenuEleven installed"
+  panel_ensure_menu_eleven_on_panel
+}
+
+# -----------------------------------------------------------------------------
+# panel_ensure_menu_eleven_on_panel — add the applet if it is not enabled yet
+# -----------------------------------------------------------------------------
+panel_ensure_menu_eleven_on_panel() {
+  local current
+  current="$(gget org.cinnamon enabled-applets)"
+  [[ "${current}" == *"${MW_MENU_ELEVEN_UUID}"* ]] && return 0
+
+  is_dry_run && { log_info "[dry-run] would enable MenuEleven on the panel"; return 0; }
+
+  # Mint assigns the next free instance id; start from a high unused slot and
+  # let panel_apply_layout place it in the centre zone.
+  local next=80
+  while [[ "${current}" == *":${next}'"* || "${current}" == *":${next}\""* ]]; do
+    next=$(( next + 1 ))
+  done
+
+  local entry="panel${MW_PANEL_ID}:center:0:${MW_MENU_ELEVEN_UUID}:${next}"
+  if [[ "${current}" == "[]" || -z "${current}" ]]; then
+    gset org.cinnamon enabled-applets "['${entry}']"
+  else
+    # Insert before the closing bracket
+    current="${current%]}"
+    current="${current%,}"
+    gset org.cinnamon enabled-applets "${current}, '${entry}']"
+  fi
+  log_debug "enabled MenuEleven as instance ${next}"
 }
 
 # -----------------------------------------------------------------------------
@@ -251,7 +355,12 @@ panel_applet_set() {
     return 0
   }
 
+  # Most applets use <instance>.json; some single-instance spices (MenuEleven)
+  # write <uuid>.json instead.
   config="${MW_SPICES_DIR}/${uuid}/${instance}.json"
+  if [[ ! -f "${config}" ]]; then
+    config="${MW_SPICES_DIR}/${uuid}/${uuid}.json"
+  fi
   if [[ ! -f "${config}" ]]; then
     log_debug "no settings file for ${uuid} (instance ${instance}); skipping ${key}"
     return 0
@@ -314,46 +423,69 @@ PY
 panel_applet_reload() {
   local uuid="$1" instance="$2" key="$3" value="$4"
   has_cmd cinnamon-dbus-command || return 0
-  detect_cinnamon_running || return 0
+  # detect.sh is always sourced by install/uninstall; tolerate a missing helper
+  # when this module is exercised in isolation.
+  if declare -F detect_cinnamon_running >/dev/null 2>&1; then
+    detect_cinnamon_running || return 0
+  fi
+  # Most applets register settings under the numeric panel instance id. Some
+  # single-instance spices (MenuEleven) register under the uuid string instead.
+  if timeout 6 cinnamon-dbus-command updateSetting \
+      "${uuid}" "${instance}" "${key}" "${value}" >/dev/null 2>&1; then
+    return 0
+  fi
   timeout 6 cinnamon-dbus-command updateSetting \
-    "${uuid}" "${instance}" "${key}" "${value}" >/dev/null 2>&1 || true
+    "${uuid}" "${uuid}" "${key}" "${value}" >/dev/null 2>&1 || true
 }
 
 # -----------------------------------------------------------------------------
 # panel_apply_applet_settings — menu button and window list appearance
 # -----------------------------------------------------------------------------
 panel_apply_applet_settings() {
-  # Menu button: custom Windows style icon, no text label.
-  # An absolute path is used rather than an icon name: a long running Cinnamon
-  # process caches its GTK icon theme, so a freshly installed icon name is not
-  # yet resolvable and the applet would silently keep the old glyph.
-  if is_true "${USE_START_ICON}"; then
-    local start_icon="${MW_HICOLOR_APPS}/${MW_START_ICON_NAME}.svg"
-    panel_applet_set "menu@cinnamon.org" "menu-custom" "true"
-    if [[ -f "${start_icon}" ]] || is_dry_run; then
-      # --force clears the value first: an applet that once failed to load the
-      # icon keeps showing the old one, and re-writing the same value produces
-      # no change event, so nothing would re-render.
-      is_true "${FORCE_REAPPLY}" && panel_applet_set "menu@cinnamon.org" "menu-icon" '""'
-      panel_applet_set "menu@cinnamon.org" "menu-icon" "\"${start_icon}\""
-    else
-      panel_applet_set "menu@cinnamon.org" "menu-icon" "\"${MW_START_ICON_NAME}\""
-    fi
-    local icon_size=$(( PANEL_HEIGHT / 2 ))
-    (( icon_size < 16 )) && icon_size=16
-    (( icon_size > 32 )) && icon_size=32
-    panel_applet_set "menu@cinnamon.org" "menu-icon-size" "${icon_size}"
-  fi
-  panel_applet_set "menu@cinnamon.org" "menu-label" "\"${MENU_LABEL}\""
+  local start_icon="${MW_HICOLOR_APPS}/${MW_START_ICON_NAME}.svg"
+  local icon_size=$(( PANEL_HEIGHT / 2 ))
+  (( icon_size < 16 )) && icon_size=16
+  (( icon_size > 32 )) && icon_size=32
 
-  # Window list: grouped, icon only buttons, exactly like the Windows 11 taskbar
+  # Prefer MenuEleven when it is on the panel; otherwise style the stock menu.
+  if panel_applet_instance "${MW_MENU_ELEVEN_UUID}" >/dev/null 2>&1; then
+    panel_applet_set "${MW_MENU_ELEVEN_UUID}" "menu-label" "\"${MENU_LABEL}\""
+    if is_true "${USE_START_ICON}"; then
+      panel_applet_set "${MW_MENU_ELEVEN_UUID}" "menu-icon-custom" "true"
+      panel_applet_set "${MW_MENU_ELEVEN_UUID}" "menu-icon-size-custom" "true"
+      panel_applet_set "${MW_MENU_ELEVEN_UUID}" "menu-icon-size" "${icon_size}"
+      if [[ -f "${start_icon}" ]] || is_dry_run; then
+        is_true "${FORCE_REAPPLY}" && panel_applet_set "${MW_MENU_ELEVEN_UUID}" "menu-icon" '""'
+        panel_applet_set "${MW_MENU_ELEVEN_UUID}" "menu-icon" "\"${start_icon}\""
+      fi
+    fi
+    # Windows 11 layout knobs already defaulted in MenuEleven; reinforce them.
+    panel_applet_set "${MW_MENU_ELEVEN_UUID}" "searchbox-placement" "0"
+    panel_applet_set "${MW_MENU_ELEVEN_UUID}" "sidebar-placement" "1"
+    panel_applet_set "${MW_MENU_ELEVEN_UUID}" "show-categories" "false"
+    panel_applet_set "${MW_MENU_ELEVEN_UUID}" "show-sidebar" "true"
+  else
+    # Stock Mint menu fallback: custom Windows style icon, no text label.
+    # Absolute path bypasses GTK icon-theme cache on long-running Cinnamon.
+    if is_true "${USE_START_ICON}"; then
+      panel_applet_set "menu@cinnamon.org" "menu-custom" "true"
+      if [[ -f "${start_icon}" ]] || is_dry_run; then
+        is_true "${FORCE_REAPPLY}" && panel_applet_set "menu@cinnamon.org" "menu-icon" '""'
+        panel_applet_set "menu@cinnamon.org" "menu-icon" "\"${start_icon}\""
+      else
+        panel_applet_set "menu@cinnamon.org" "menu-icon" "\"${MW_START_ICON_NAME}\""
+      fi
+      panel_applet_set "menu@cinnamon.org" "menu-icon-size" "${icon_size}"
+    fi
+    panel_applet_set "menu@cinnamon.org" "menu-label" "\"${MENU_LABEL}\""
+  fi
+
+  # Window list: grouped, icon-only buttons
   panel_applet_set "grouped-window-list@cinnamon.org" "group-apps" "true"
   panel_applet_set "grouped-window-list@cinnamon.org" "title-display" "1"
   panel_applet_set "grouped-window-list@cinnamon.org" "show-apps-order-hotkey" "\"<Super>grave\""
-  # Windows 11 marks extra windows with an indicator line, never a numeric
-  # badge; the count badge is the one element that most reads as "not Windows"
+  # Windows 11 marks extra windows with an indicator line, never a numeric badge
   panel_applet_set "grouped-window-list@cinnamon.org" "enable-window-count-badges" "false"
-  # Hover thumbnails ease in like the real taskbar previews
   panel_applet_set "grouped-window-list@cinnamon.org" "animate-thumbnails" "true"
 
   if [[ -n "${PINNED_APPS}" ]]; then

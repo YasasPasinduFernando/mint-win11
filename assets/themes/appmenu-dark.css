@@ -203,44 +203,44 @@
 /* of a heavy shadow, and rounded hover pills on every button.         */
 /* ------------------------------------------------------------------ */
 
+/* Opaque taskbar. Windows 11 uses blurred mica; Cinnamon cannot blur the
+   wallpaper behind the panel, so any alpha just washes icons with the
+   wallpaper colour. Solid #202020 is the closest stable match. */
 .panel-bottom {
   box-shadow: none;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background-color: rgba(32, 32, 32, 0.92);
+  background-color: #202020;
 }
 
-/* The 7px side padding reproduces Windows 11's ~38px button around a 24px
-   icon. The two-class selectors are needed to out-rank the theme's own
-   ".grouped-window-list-item-box.bottom { padding: 0 2px }". */
+/* GWL reads this spacing from the applet actor and applies it as each
+   button's margin-right. Windows 11's ~44px buttons sit with a few px gap;
+   8px is the closest stable St value that still reads airy. */
+.grouped-window-list-box {
+  spacing: 8px;
+}
+
+/* Windows 11 taskbar buttons are 44px wide around a 24px icon. The GWL
+   applet forces padding-left/right:0 as an inline style, so CSS padding is
+   ignored; min-width is the only property that actually lands. */
 .grouped-window-list-item-box {
+  min-width: 44px;
   border-radius: 4px;
   transition-duration: 150ms;
-}
-
-.grouped-window-list-item-box.top,
-.grouped-window-list-item-box.bottom,
-.grouped-window-list-item-box.left,
-.grouped-window-list-item-box.right {
-  padding: 0 7px;
 }
 
 .grouped-window-list-item-box:hover {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Windows 11 state indicators, as positioned pill images. St paints
-   neither per-side borders nor positioned gradients, but it does place a
-   background-image at a pixel offset. The buttons are icon-only and
-   therefore a constant 38x48 (24px icon + 7px side padding on the 48px
-   panel), so the offsets below center each pill with a 4px bottom gap.
-   The pill files are copied into the theme's assets folder by the
-   installer alongside this stylesheet. */
+/* Windows 11 state indicators as positioned pill images. St paints neither
+   per-side borders nor positioned gradients. Offsets center each pill on a
+   44x48 button with a 4px bottom gap. */
 
 /* Running (GWL adds :active when the app has open windows): small dot. */
 .grouped-window-list-item-box:active {
   background-color: transparent;
   background-image: url("assets/mw-pill-run.svg");
-  background-position: 16px 41px;
+  background-position: 19px 41px;
   background-repeat: no-repeat;
 }
 
@@ -252,7 +252,7 @@
 .grouped-window-list-item-box:focus {
   background-color: rgba(255, 255, 255, 0.08);
   background-image: url("assets/mw-pill-focus.svg");
-  background-position: 11px 41px;
+  background-position: 14px 41px;
   background-repeat: no-repeat;
 }
 
