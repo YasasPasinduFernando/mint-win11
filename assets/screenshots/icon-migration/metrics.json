@@ -734,32 +734,5 @@
       "opaque_px": 1371,
       "path": "/home/yasas/.local/share/icons/Win11/apps/scalable/idea.svg"
     }
-  },
-  {
-    "label": "Cursor app",
-    "name": "co.anysphere.cursor",
-    "fluent": null,
-    "win11": "/usr/share/pixmaps/co.anysphere.cursor.png",
-    "win11_24": {
-      "sat": 0.315,
-      "mean_a": 235.0,
-      "max_c": 255,
-      "opaque_px": 388,
-      "path": "/usr/share/pixmaps/co.anysphere.cursor.png"
-    },
-    "win11_32": {
-      "sat": 0.311,
-      "mean_a": 244.0,
-      "max_c": 255,
-      "opaque_px": 664,
-      "path": "/usr/share/pixmaps/co.anysphere.cursor.png"
-    },
-    "win11_48": {
-      "sat": 0.315,
-      "mean_a": 239.2,
-      "max_c": 255,
-      "opaque_px": 1524,
-      "path": "/usr/share/pixmaps/co.anysphere.cursor.png"
-    }
   }
 ]

@@ -44,7 +44,6 @@ Nemo desktop keys enabled and backed up: `computer-icon-visible`,
 |-----|-----------------|---------------|----------------|
 | Chrome | `google-chrome` | Win11 apps/scalable | sat≈0.76 |
 | Firefox | `firefox` | Win11 apps/scalable | sat≈0.77 |
-| Cursor | `co.anysphere.cursor` | App pixmap (`/usr/share/pixmaps/…`) via hicolor | App artwork |
 | IntelliJ IDEA | absolute `/opt/intellij-idea/bin/idea.svg` | **Bypasses** icon theme | Vendor SVG |
 | Terminal | `org.gnome.Terminal` | Win11 apps/scalable | Grey by design (sat≈0) |
 | Files | `system-file-manager` | Win11 apps/scalable | sat≈0.82 |
@@ -117,12 +116,11 @@ reliable visual comparisons; after-desktop is a full 1920×1080 frame.
 1. **GTK accent no longer colours icon folders** — Win11 default yellow only.
 2. **IntelliJ uses an absolute `Icon=` path** — theme cannot restyle it; Win11 has
    `idea.svg` but the `.desktop` never asks for it.
-3. **Cursor IDE** uses its own pixmap via hicolor — correct, but not Win11-drawn.
-4. **Terminal / some MIME icons** stay low-saturation by artwork design.
-5. **Coverage gaps** fall back to hicolor (app-shipped), which may not match Win11.
-6. **Removing greyscale 16/22/24 places/devices** may make some panel *status*
+3. **Terminal / some MIME icons** stay low-saturation by artwork design.
+4. **Coverage gaps** fall back to hicolor (app-shipped), which may not match Win11.
+5. **Removing greyscale 16/22/24 places/devices** may make some panel *status*
    place glyphs slightly less “symbolic”; apps/status/symbolic trees were kept.
-7. **Uninstall dry-run** still runs `verify_removed` against a live tree, so it
+6. **Uninstall dry-run** still runs `verify_removed` against a live tree, so it
    reports leftover Fluent/Win11 paths — expected for `-n`; a real uninstall clears them.
 
 ## Validation suite
