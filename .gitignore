@@ -40,3 +40,10 @@ __pycache__/
 *.log
 *.orig
 *.bak
+*.deb
+*.mw-bak
+
+# Local capture / OCR tooling drops (never ship)
+/xdotool*
+/tesseract*
+/libtesseract*

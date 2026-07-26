@@ -27,3 +27,7 @@ See the README “Known limitations” section.
 ## Thanks
 
 Upstream theme authors (Fluent, Win11-icon-theme) and early testers.
+
+## Screenshots
+
+See [`docs/screenshots/`](docs/screenshots/) for the full 1920×1080 gallery.
