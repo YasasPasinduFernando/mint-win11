@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This project recreates the look and feel of Windows 11 on Linux Mint Cinnamon. It is not affiliated with, endorsed by, or distributed by Microsoft. Microsoft trademarks and copyrighted assets are not included. Users may optionally import assets (such as fonts or cursors) from their own licensed Windows installation where supported.
+
 <div align="center">
 
 # mint-win11
